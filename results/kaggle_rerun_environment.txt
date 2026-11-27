@@ -1,0 +1,21 @@
+Environment of the Kaggle re-run that produced the saved fold weights.
+Recorded because the paper's reproducibility claim is scoped to an
+environment, and this is not that environment: see verify_rerun.py for what
+agreed anyway.
+
+  platform     Kaggle notebook, kernel endometriosis-cv-5fold-weights v4
+  gpu          Tesla T4
+  python       3.13.16
+  torch        2.11.0+cu130
+  torchvision  0.26.0+cu130
+  sklearn      1.6.1
+  numpy        2.1.3
+  cuda         13.0
+  cudnn        92700
+
+The original run was Google Colab on a Tesla T4 with PyTorch 2.x. The GPU is
+the same; Python, torch, CUDA and numpy are all different major or minor
+versions, and numpy crossed from 1.x to 2.x.
+
+Weights are 2.2 GB, too large for this repository. They are kept outside it at
+C:\Project\Andometriosis-weights and remain in the Kaggle kernel's output.
