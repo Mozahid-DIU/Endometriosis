@@ -30,14 +30,29 @@ SETUP = '''# Kaggle replaces Colab's Drive mount: the dataset is attached read-o
 # the session as the notebook's output.
 from pathlib import Path
 
-DATA = Path("/kaggle/input/{dataset}")
 OUT_DIR = Path("/kaggle/working")
 WEIGHTS_DIR = OUT_DIR / "weights"
 WEIGHTS_DIR.mkdir(parents=True, exist_ok=True)
 
-assert (DATA / "manifest.csv").exists(), (
-    f"{{DATA}} does not hold manifest.csv - is the dataset attached to this notebook?"
-)
+# Found rather than written down. /kaggle/input/{dataset} was the obvious guess
+# and it was wrong - this environment nests attached datasets one level deeper -
+# and a hardcoded path costs a push, a queue and a run to disprove. manifest.csv
+# sits at the root of the one dataset we attach, so locating it locates the data
+# whatever Kaggle does with the mount.
+found = sorted(Path("/kaggle/input").rglob("manifest.csv"))
+if not found:
+    tree = sorted(str(p.relative_to("/kaggle/input"))
+                  for p in Path("/kaggle/input").rglob("*") if p.is_dir())
+    raise SystemExit(
+        "No manifest.csv anywhere under /kaggle/input. Directories there: "
+        + (", ".join(tree[:25]) or "(none)")
+        + ". Either the dataset is not attached, or it had not finished "
+        "processing when this notebook was pushed."
+    )
+if len(found) > 1:
+    raise SystemExit(f"More than one manifest.csv under /kaggle/input: {{found}}")
+DATA = found[0].parent
+
 print("data:   ", DATA)
 print("output: ", OUT_DIR)
 '''.format(dataset=DATASET)
@@ -79,7 +94,13 @@ PATCHES: list[tuple[str, str, str]] = [
         "        prob, true = predict(model, test_loader)\n",
         "        # The whole reason for this run. Saved before scoring so that a\n"
         "        # failure in localization cannot cost us the weights.\n"
-        '        torch.save(model.state_dict(), WEIGHTS_DIR / f"{name}_fold{fold}.pt")\n'
+        "        #\n"
+        "        # The name is flattened because \"ViT-B/16\" carries a slash, which\n"
+        "        # torch.save reads as a directory it will not create. Only the third\n"
+        "        # of the three models is affected, so the run got through ten fits\n"
+        "        # and eighteen minutes before saying so.\n"
+        "        torch.save(model.state_dict(),\n"
+        "                   WEIGHTS_DIR / f\"{name.replace('/', '-')}_fold{fold}.pt\")\n"
         "\n"
         "        prob, true = predict(model, test_loader)\n",
         "save each fold model",
