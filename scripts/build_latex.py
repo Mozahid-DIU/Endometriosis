@@ -182,6 +182,19 @@ def inline(text: str) -> str:
         return f"\x00CITE{len(stash) - 1}\x00"
 
     text = CITATION_RUN.sub(park, text)
+
+    def park_url(match: re.Match) -> str:
+        """A code span holding a URL is set with url, not texttt.
+
+        texttt will not break a line, so the repository URL ran 37pt into the
+        margin; url breaks at the slashes. Parked before escape() for the same
+        reason citations are: url sets its argument verbatim, so an escaped
+        underscore would print its backslash.
+        """
+        stash.append(r"\url{" + match.group(1) + "}")
+        return f"\x00CITE{len(stash) - 1}\x00"
+
+    text = re.sub(r"`((?:https?://|www\.|[\w.-]+\.[a-z]{2,}/)[^`]*)`", park_url, text)
     text = escape(text)
     text = re.sub(r"`([^`]+)`", lambda m: r"\texttt{" + m.group(1) + "}", text)
     # Non-greedy rather than [^*]+, because bold runs contain emphasis: a cell
@@ -420,6 +433,10 @@ def main() -> None:
         r"\usepackage[T1]{fontenc}",
         r"\usepackage{graphicx}", r"\usepackage{booktabs}", r"\usepackage{amsmath}",
         r"\usepackage[hidelinks]{hyperref}",
+        # Six paragraphs ran a few points into the margin because a line had no
+        # legal break. This lets TeX stretch the interword space further before
+        # it gives up and overflows, which is less visible than the overflow.
+        r"\emergencystretch=3em",
         # LaTeX's defaults refuse a page that is mostly float, and a figure it
         # refuses is pushed to the end of the document - which is how four of
         # them ended up after the bibliography. These let it place a float where

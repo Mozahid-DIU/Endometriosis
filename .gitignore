@@ -48,3 +48,15 @@ endometriosis_paper-*.zip
 
 # Generated for the Overleaf upload; rebuild with scripts/build_latex.py
 paper/overleaf.zip
+
+# LaTeX build artifacts (local compile with MiKTeX)
+paper/latex/*.aux
+paper/latex/*.bbl
+paper/latex/*.blg
+paper/latex/*.fdb_latexmk
+paper/latex/*.fls
+paper/latex/*.log
+paper/latex/*.out
+paper/latex/*.pdf
+paper/latex/*.spl
+paper/latex/*.synctex.gz

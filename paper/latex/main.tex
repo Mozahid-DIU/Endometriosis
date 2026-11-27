@@ -4,6 +4,7 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{5}
@@ -156,7 +157,7 @@ Saliency maps are computed inside the cross-validation loop, immediately after e
 \subsection{Reproducibility}
 \label{sec:reproducibility}
 
-The dataset-construction script, the training and evaluation notebook, the split manifest, the per-image predictions and saliency scores, and every analysis and figure script are released at \texttt{github.com/Mozahid-DIU/Endometriosis}. Each run records a hash of its frame-to-fold assignment, so results computed under different groupings cannot be combined by accident. Seeds are fixed and cuDNN is restricted to deterministic algorithms, which makes a re-run reproducible \textbf{within the tested environment} (Google Colab, Tesla T4, PyTorch 2.x); we do not claim bitwise reproducibility on other hardware or library versions.
+The dataset-construction script, the training and evaluation notebook, the split manifest, the per-image predictions and saliency scores, and every analysis and figure script are released at \url{github.com/Mozahid-DIU/Endometriosis}. Each run records a hash of its frame-to-fold assignment, so results computed under different groupings cannot be combined by accident. Seeds are fixed and cuDNN is restricted to deterministic algorithms, which makes a re-run reproducible \textbf{within the tested environment} (Google Colab, Tesla T4, PyTorch 2.x); we do not claim bitwise reproducibility on other hardware or library versions.
 
 \section{Results}
 \label{sec:results}
