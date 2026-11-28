@@ -86,31 +86,44 @@ rather than leaving the field blank:
 Three candidates, each an author of work this paper cites and builds on, each
 in a country neither author works in, and none a collaborator of ours.
 
-**1. Prof. Klaus Schoeffmann** — Institute of Information Technology,
+**The email addresses are missing on purpose.** They could not be read from
+any source reachable from here: MDPI and ScienceDirect refuse automated
+requests outright, the Klagenfurt site answers with a bot challenge, and the
+metadata APIs that do answer — Crossref and Europe PMC — carry affiliations
+but never email addresses. Writing a plausible-looking address instead is the
+one thing that must not happen: it either bounces or reaches a stranger, and
+the editor sees which. Each entry below says exactly where the address is
+printed. Two minutes in a browser finishes this.
+
+**1. Dr Mahmoud Elbattah** — College of Arts, Technology and Environment,
+University of the West of England, Bristol, UK.
+Author of the only prior GLENDA study combining classification with
+explainability ([ref_a1]), which this paper compares itself to throughout.
+Affiliation confirmed from Crossref against the 2025 paper, so it is current.
+_Email: open the paper at https://doi.org/10.3390/biomedinformatics5040063 —
+MDPI prints the corresponding author's address under the author list._
+
+**2. Dr Andrey Bondarenko** — Institute of Applied Computer Systems, Riga
+Technical University, LV-1048 Riga, Latvia.
+Co-author of the laparoscopic detector comparison that addresses
+surgery-level leakage directly ([ref_a6]), the one prior study to take the
+grouping problem seriously. Affiliation confirmed from Europe PMC.
+_Email: open https://doi.org/10.3390/diagnostics15101254 — same place on the
+page._
+
+**3. Prof. Klaus Schoeffmann** — Institute of Information Technology (ITEC),
 University of Klagenfurt, Austria.
 Co-created GLENDA and published the lesion detection and localization work on
 it ([ref_a4], [ref_a3]). Closest possible match to the dataset and the task.
-_Email: on the GLENDA paper's title page, or the Klagenfurt ITEC staff page._
+Affiliation **not** independently confirmed — both his papers are Springer,
+which neither API indexes, so check it as well as the address.
+_Email: his ITEC staff profile at itec.aau.at, or the first page of
+https://doi.org/10.1007/s11042-021-11730-1._
 
-**2. Dr Mahmoud Elbattah** — University of the West of England, Bristol,
-United Kingdom.
-Author of the only prior GLENDA study combining classification with
-explainability ([ref_a1]), which this paper compares itself to throughout.
-_Email: on that paper, which is open access in BioMedInformatics._
+**Before submitting these, do two more things.**
 
-**3. Dr Andrey Bondarenko** — Riga Technical University, Latvia.
-Co-author of the laparoscopic detector comparison that addresses
-surgery-level leakage directly ([ref_a6]), the one prior study to take the
-grouping problem seriously.
-_Email: on that paper, which is open access in Diagnostics._
-
-**Before submitting these, do three things.**
-
-Look each email up rather than guessing it. A guessed academic address either
-bounces or reaches the wrong person, and the editor sees both.
-
-Confirm the affiliations are current. People move, and the ones above are
-taken from the papers, which may be a year or two old.
+Confirm each affiliation is current, particularly Schoeffmann's. People move,
+and an out-of-date institution reads as carelessness.
 
 Know what you are asking for. Two of these three are people whose work this
 paper criticises: we argue that the prior GLENDA explainability study reports
