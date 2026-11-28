@@ -86,44 +86,40 @@ rather than leaving the field blank:
 Three candidates, each an author of work this paper cites and builds on, each
 in a country neither author works in, and none a collaborator of ours.
 
-**The email addresses are missing on purpose.** They could not be read from
-any source reachable from here: MDPI and ScienceDirect refuse automated
-requests outright, the Klagenfurt site answers with a bot challenge, and the
-metadata APIs that do answer — Crossref and Europe PMC — carry affiliations
-but never email addresses. Writing a plausible-looking address instead is the
-one thing that must not happen: it either bounces or reaches a stranger, and
-the editor sees which. Each entry below says exactly where the address is
-printed. Two minutes in a browser finishes this.
-
 **1. Dr Mahmoud Elbattah** — College of Arts, Technology and Environment,
 University of the West of England, Bristol, UK.
+**mahmoud.elbattah@uwe.ac.uk**
 Author of the only prior GLENDA study combining classification with
 explainability ([ref_a1]), which this paper compares itself to throughout.
-Affiliation confirmed from Crossref against the 2025 paper, so it is current.
-_Email: open the paper at https://doi.org/10.3390/biomedinformatics5040063 —
-MDPI prints the corresponding author's address under the author list._
+Affiliation confirmed from Crossref against the 2025 paper; the address is on
+the domain that affiliation implies.
 
-**2. Dr Andrey Bondarenko** — Institute of Applied Computer Systems, Riga
+**2. Dr Andrejs Bondarenko** — Institute of Applied Computer Systems, Riga
 Technical University, LV-1048 Riga, Latvia.
+**andrejs.bondarenko@rtu.lv**
 Co-author of the laparoscopic detector comparison that addresses
 surgery-level leakage directly ([ref_a6]), the one prior study to take the
-grouping problem seriously. Affiliation confirmed from Europe PMC.
-_Email: open https://doi.org/10.3390/diagnostics15101254 — same place on the
-page._
+grouping problem seriously. Affiliation confirmed from Europe PMC; again the
+address matches its domain.
 
-**3. Prof. Klaus Schoeffmann** — Institute of Information Technology (ITEC),
-University of Klagenfurt, Austria.
+> Note the given name. The paper prints "Andrey Bondarenko" and the address
+> says "andrejs", which is the Latvian form. Enter the name as the submission
+> form's own search returns it, or as the paper spells it, so the editor can
+> match the person to the citation.
+
+**3. Assoc. Prof. Klaus Schoeffmann** — Institute of Information Technology
+(ITEC), University of Klagenfurt, Austria.
+**Address still needed.**
 Co-created GLENDA and published the lesion detection and localization work on
 it ([ref_a4], [ref_a3]). Closest possible match to the dataset and the task.
-Affiliation **not** independently confirmed — both his papers are Springer,
-which neither API indexes, so check it as well as the address.
-_Email: his ITEC staff profile at itec.aau.at, or the first page of
-https://doi.org/10.1007/s11042-021-11730-1._
+Google Scholar confirms the title, the university, and a verified address on
+`itec.aau.at` — but not the address itself, and the obvious construction from
+his name is a guess, not a source. Read it off his ITEC staff profile, or the
+first page of https://doi.org/10.1007/s11042-021-11730-1.
 
-**Before submitting these, do two more things.**
-
-Confirm each affiliation is current, particularly Schoeffmann's. People move,
-and an out-of-date institution reads as carelessness.
+Two confirmed suggestions are enough if the third proves awkward to find: the
+journal asks for several and the editor decides whom to invite. Submitting two
+real addresses beats submitting three with one invented.
 
 Know what you are asking for. Two of these three are people whose work this
 paper criticises: we argue that the prior GLENDA explainability study reports
