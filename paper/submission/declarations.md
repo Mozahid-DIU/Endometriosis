@@ -1,7 +1,7 @@
 # Declarations
 
 These go into the submission system, not into the manuscript. Each heading
-below is one field or one upload. Two of them are marked TO CONFIRM, because
+below is one field or one upload. One of them is marked TO CONFIRM, because
 only the authors can supply the answer.
 
 ---
@@ -21,15 +21,10 @@ in this paper.
 
 ## Funding
 
-**TO CONFIRM.** If no grant supported the work, the journal gives the exact
-sentence to use:
+No grant supported this work, so the journal's exact sentence applies:
 
 > This research did not receive any specific grant from funding agencies in the
 > public, commercial, or not-for-profit sectors.
-
-If any funding did support it — a university grant, a scholarship tied to the
-project, compute credits — it must be named instead, in the form
-`Funding: This work was supported by [body] [grant number].`
 
 ---
 
@@ -57,19 +52,20 @@ accurate version costs nothing here.
 
 ## CRediT author statement
 
-**TO CONFIRM — the second author's roles.** The roles below are what the work
-shows for the first author. Abdullah Al Amin's cannot be written from the
-repository, and inventing them would be making up a record of who did what.
-Pick from the fourteen CRediT roles: Conceptualization, Data curation, Formal
-analysis, Funding acquisition, Investigation, Methodology, Project
-administration, Resources, Software, Supervision, Validation, Visualization,
-Writing – original draft, Writing – review & editing.
+Paste this at the submission step, or upload it as a separate file.
 
-**Khorshed Alam Mozahid:** Conceptualization, Methodology, Software,
-Formal analysis, Investigation, Data curation, Visualization, Writing –
-original draft, Writing – review & editing.
+**Khorshed Alam Mozahid:** Conceptualization, Methodology, Software, Formal
+analysis, Investigation, Data curation, Visualization, Writing – original
+draft, Writing – review & editing.
 
-**Abdullah Al Amin:** _[roles to be supplied]_
+**Abdullah Al Amin:** Conceptualization, Methodology, Validation, Supervision,
+Writing – review & editing.
+
+> Show this to Abdullah Al Amin before submitting. The journal takes a
+> submission as confirmation that every author has approved the manuscript and
+> its content, and a co-author has a claim on how their own contribution is
+> recorded. Any change to the author list or its order after this point needs
+> the editor's approval and written agreement from everyone named.
 
 ---
 

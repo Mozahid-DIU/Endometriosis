@@ -32,7 +32,9 @@ TITLE = ("Comparative Analysis of CNN and Vision Transformer Architectures for "
 # affiliation; elsarticle pairs them by that label, not by position.
 AUTHOR = "\n".join([
     r"\author[diu]{Khorshed Alam Mozahid\corref{cor1}}",
-    r"\ead{mozahid2305341228@diu.edu.bd}",
+    # Two addresses on purpose: the institutional one will stop working after
+    # graduation, and a published corresponding address has to outlive that.
+    r"\ead{mozahid2305341228@diu.edu.bd, mozahidalam501@gmail.com}",
     r"\author[ualr]{Abdullah Al Amin}",
     r"\ead{asdfgalamin@gmail.com}",
 ])
