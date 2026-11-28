@@ -315,11 +315,24 @@ def table(lines: list[str], number: str | None = None,
     return "\n".join(out)
 
 
-def figure(entry: tuple[str, str, str]) -> str:
+def submission_name(index: int, filename: str) -> str:
+    """What a figure is called in the manuscript: Figure_1, Figure_2, ...
+
+    results/ keeps names that say what each figure is, because that is where
+    they are made and read. The copies that travel with the paper are
+    numbered, which is what the journal asks for and what the editor and
+    typesetter refer to - and it stops a reader holding fig_localization.pdf
+    having to work out that it is Figure 6.
+    """
+    return f"Figure_{index + 1}{Path(filename).suffix}"
+
+
+def figure(index: int, entry: tuple[str, str, str]) -> str:
     filename, label, caption = entry
     return "\n".join([
         r"\begin{figure}[htbp]", r"\centering",
-        r"\includegraphics[width=\linewidth]{figures/" + filename + "}",
+        r"\includegraphics[width=\linewidth]{figures/"
+        + submission_name(index, filename) + "}",
         r"\caption{" + caption + "}", r"\label{" + label + "}",
         r"\end{figure}", ""])
 
@@ -333,17 +346,28 @@ def place_figures(body: str) -> tuple[str, int]:
     the order of FIGURES, so the numbers LaTeX assigns still match the ones the
     markdown writes, and none is placed before its first mention.
     """
+    # The numbers LaTeX assigns come from this order; the numbers the prose
+    # writes come from FIGURE_NUMBER. Nothing keeps the two in step on their
+    # own, and a figure inserted at the front silently shifts every reference.
+    for i, entry in enumerate(FIGURES):
+        expected = FIGURE_NUMBER.get(str(i + 1))
+        if expected != entry[1]:
+            raise SystemExit(
+                f"FIGURES has {entry[1]} in position {i + 1}, but FIGURE_NUMBER "
+                f"maps 'Fig. {i + 1}' to {expected}: every later reference "
+                "would point at the wrong figure")
+
     lines = body.split("\n")
     insertions: list[tuple[int, str]] = []
     previous = -1
-    for entry in FIGURES:
+    for index, entry in enumerate(FIGURES):
         marker = "\\ref{" + entry[1] + "}"
         cited = next((i for i, line in enumerate(lines) if marker in line), None)
         if cited is None:
             print(f"  WARNING: {entry[1]} is never referred to in the text")
             cited = len(lines) - 1
         previous = max(cited, previous + 1)
-        insertions.append((previous, figure(entry)))
+        insertions.append((previous, figure(index, entry)))
     for index, block in reversed(insertions):
         lines.insert(index + 1, block)
     return "\n".join(lines), len(insertions)
@@ -510,11 +534,12 @@ def main() -> None:
 
     (OUT_DIR / "main.tex").write_text("\n".join(parts), encoding="utf-8")
     shutil.copy(ROOT / "paper" / "references.bib", OUT_DIR / "references.bib")
-    wanted = {filename for filename, _, _ in FIGURES}
-    for filename in wanted:
+    wanted = {submission_name(i, filename)
+              for i, (filename, _, _) in enumerate(FIGURES)}
+    for i, (filename, _, _) in enumerate(FIGURES):
         src = RESULTS / filename
         if src.exists():
-            shutil.copy(src, OUT_DIR / "figures" / filename)
+            shutil.copy(src, OUT_DIR / "figures" / submission_name(i, filename))
         else:
             print(f"  WARNING: {filename} is missing from results/")
     # Anything else here is from an earlier build - a figure that was renamed or
