@@ -63,11 +63,9 @@ shown next to predictions. The one prior GLENDA study that pairs classification
 with explainability does score its maps against the expert masks, reporting IoU,
 Dice and recall [ref_a1], but it compares them against no reference level, and it
 reports neither the grouping unit of its cross-validation nor whether the scored
-maps come from models that never saw the frame's surgery. The missing reference is
-consequential: lesions occupy a small fraction of a frame, so a map with no spatial
-information still scores above zero, and a fixed centre-of-image prior can outscore
-a real model's map. Without such a reference, a plausible-looking overlap figure
-cannot be interpreted.
+maps come from models that never saw the frame's surgery. Section 2 sets out why
+the missing reference decides the reading: an overlap figure that looks plausible
+can be one a map with no spatial information would also have earned.
 
 The third is **what a comparison between architectures can actually establish** at
 this sample size. Public laparoscopy data for this task amounts to a few hundred

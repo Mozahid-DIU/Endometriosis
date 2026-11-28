@@ -263,9 +263,9 @@ and its Pointing Game point estimate sits on the baseline's (0.271 against
 0.274), a comparison we did not test. Second, ViT-B/16's
 Grad-CAM maps are indistinguishable from chance on every measure we tested. Third,
 attention rollout does not rescue the transformer: it is worse than ViT-B/16's own
-Grad-CAM and falls below the random floor on IoU and below chance on Coverage. The
-result therefore does not depend on which of these two methods is used, but the
-two are not a sample of the available methods. Vanilla rollout is class-agnostic,
+Grad-CAM and falls below the random floor on IoU and below chance on Coverage.
+Neither method produces lesion-aligned maps, though the two are not a sample of
+the available methods. Vanilla rollout is class-agnostic,
 aggregating attention flow without reference to the predicted class, so a diffuse
 map is consistent with how it is known to behave; we cannot conclude that no
 attribution method would find lesion-aligned structure in ViT-B/16.
@@ -286,17 +286,17 @@ distribution. The CNN maps concentrate on a connected region near the lesion eve
 the median case, while both ViT-B/16 maps scatter across unrelated tissue and
 instrument surfaces.
 
-Read with Tables 2 and 4, these results separate two properties that are often
-assumed to travel together. ViT-B/16 is never placed below another architecture
-on AUC under either aggregation, and under one of them it is the only model
-established as better than another — yet its Grad-CAM is indistinguishable
-from chance on all three measures, and attention rollout does worse than that.
-EfficientNet-B0 is the model both analyses
-place at the bottom on AUC, and it is the only one whose explanations exceed a
-centre-of-image baseline. The disagreement between the two aggregations is
-itself part of the contrast: the classification ordering moved when we changed
-how the folds were combined, while the localization ordering held across three
-measures, six pairwise comparisons and the full range of prior widths.
+Read with Tables 2 and 4, these results place the two properties in opposite
+orders. ViT-B/16 is never below another architecture on AUC under either
+aggregation, and under one of them it is the only model established as better
+than another — yet its Grad-CAM is indistinguishable from chance on all three
+measures, and attention rollout does worse than that. EfficientNet-B0 is the
+model both analyses place last on AUC, and the only one whose explanations
+exceed a centre-of-image baseline. The two orderings also differ in how far
+they travel: the classification ordering moved when we changed how the folds
+were combined, while the separation of both CNNs from ViT-B/16 held across all
+three measures, the six pairwise tests of IoU and the full range of prior
+widths. Section 5 takes up what the two together do and do not license.
 
 ### Where the errors concentrate
 

@@ -53,13 +53,11 @@ alternatives do, ViT-B/16's Grad-CAM agrees no more than chance, and its
 rollout maps agree less than a random region of the same size.
 
 The chance references are what make these numbers interpretable, and we would argue
-for them as standard practice. Lesions cover 7.2% of a frame here, so an
-uninformative map scores 0.072 on two of the three measures by construction, and an
-IoU figure cannot be read without knowing how much area the method claimed. The
-centred Gaussian is the more demanding reference and the more revealing one:
-ResNet50's maps, which look reasonable to the eye and are significantly above
-random, are statistically indistinguishable from a fixed blob in the middle of the
-frame. Reported alone, its IoU of 0.128 would have suggested a model that localizes.
+for them as standard practice. The centred Gaussian is the more demanding of the
+two and the more revealing: ResNet50's maps, which look reasonable to the eye and
+are significantly above random, are statistically indistinguishable from a fixed
+blob in the middle of the frame. Reported alone, its IoU of 0.128 would have
+suggested a model that localizes.
 
 Attention rollout deserves a note. It was included to pre-empt the objection that
 Grad-CAM is unfair to a transformer, and the result is stronger than expected: the
@@ -75,19 +73,20 @@ remains to be tried.
 
 Three evaluation protocols on the same data and the same architectures produced
 two different orderings, and the one that differs is the one with the grouping
-mistake. A single case-wise split and the pooled analysis of the cross-validation
-grouped by recording both rank ResNet50 first and EfficientNet-B0 last — a first
-place that Section 4.3 shows belongs to the pooled summary rather than to the
-data, since comparing inside folds does not support it; a cross-validation that treated each
-no-pathology segment folder as a unit puts EfficientNet-B0 first. The effect of
-that single choice is larger than any difference we can establish between
-architectures.
+mistake. A single case-wise split and the pooled cross-validation grouped by
+recording both rank ResNet50 first and EfficientNet-B0 last. That first place
+belongs to the pooled summary rather than to the data, since comparing inside
+folds does not support it (Section 4.3). A cross-validation that treats each
+no-pathology segment folder as a unit puts EfficientNet-B0 first instead. The
+effect of that one choice is larger than any difference we can establish
+between architectures.
 
-Two practical conclusions follow. First, in this dataset a single train/test split did not support a stable ranking,
-so a study of comparable size that reports one should be read as provisional. Second, the grouping unit must be stated and
-justified, not assumed: our own segment-level grouping looked rigorous — it was
-group-aware cross-validation with assertions — yet it let four recordings place
-frames on both sides of a split, which moved EfficientNet-B0's pooled AUC by 0.06.
+Two practical conclusions follow. First, a single train/test split did not
+support a stable ranking here, so a study of comparable size that reports one
+should be read as provisional. Second, the grouping unit must be stated and
+justified rather than assumed. Our own segment-level grouping looked rigorous —
+group-aware cross-validation, with assertions — yet it let four recordings place
+frames on both sides of a split, and moved EfficientNet-B0's pooled AUC by 0.06.
 Datasets that ship frames in per-segment folders invite exactly this error.
 
 We would also argue for surgery-level uncertainty as the default in frame-level
@@ -99,15 +98,12 @@ independent.
 
 ### Error structure and what it implies
 
-The surgeries with the highest error rates are predominantly no-pathology
-recordings, and in the worst of them, a single no-pathology recording, every model
-misclassifies most frames. The
-failure mode is a systematic false positive on healthy tissue in particular
-recordings rather than missed lesions — all three models recall pathology frames at
-0.855 to 0.877. Since folds are grouped by surgery, these frames were never
-trained on, so the clustering reflects something that differs between recordings.
-We did not measure what: illumination, tissue appearance, instrument presence and
-camera hardware are all plausible and all confounded in this dataset.
+The failure mode is a systematic false positive on healthy tissue in particular
+recordings rather than a missed lesion. Since folds are grouped by surgery, those
+frames were never trained on, so the clustering reflects something that differs
+between recordings. We did not measure what: illumination, tissue appearance,
+instrument presence and camera hardware are all plausible and all confounded in
+this dataset.
 
 For a screening or second-opinion application this pattern is more actionable than
 an aggregate error rate. It suggests that performance should be reported per
@@ -116,27 +112,29 @@ recordings that differ in acquisition, not simply more frames.
 
 ### Clinical reading
 
-These results do not support clinical use, and we make no such claim. Three limits
-are decisive. The evaluation set is balanced 1:1, while the source dataset is
-distributed at roughly 1:36; what prevalence a prospective deployment would meet
-is unknown, and nothing here estimates it. The precision reported above is
-therefore a property of the evaluation design rather than a predictive value, and
-it would fall at any prevalence lower than the one we imposed. We did not
-assess calibration or decision utility, so the predicted probabilities should not
-be read as risk estimates. And the task as posed — a still frame labelled
-endometriosis or not — is not the clinical task, in which a surgeon integrates
-motion, manipulation and tactile feedback across an entire procedure.
+These results do not support clinical use, and we make no such claim. Three
+limits are decisive, and Section 6 gives each in full: the evaluation set is
+balanced 1:1 against a source distribution of roughly 1:36, so the precision
+above is a property of the design rather than a predictive value; we assessed
+neither calibration nor decision utility, so the predicted probabilities are not
+risk estimates; and a still frame labelled endometriosis or not is not the
+clinical task, in which a surgeon integrates motion, manipulation and tactile
+feedback across a procedure.
 
-What the results do support is narrower and still useful: under cross-validation grouped by
-surgery, frame-level discrimination between endometriosis and no-pathology
-laparoscopy frames is feasible with modest data, and recall is the stronger half of
-the performance profile, which is the direction a screening aid would want.
+What the results do support is narrower. Under cross-validation grouped by
+surgery, endometriosis frames can be told from no-pathology frames well above
+chance on a few hundred annotated frames. Recall is the stronger half of the
+profile, but the errors that remain are false positives concentrated in
+particular healthy recordings (Section 4.6) — which is the half a screening use
+would feel most, and the half these twenty no-pathology recordings constrain
+least.
 
 The explanation findings carry a specific warning for deployment. If a system
 displays a heat map alongside its prediction, that map is part of the clinical
-interface, and a map at chance level may not be a neutral addition: it can offer the
-appearance of a reason where our measurements find none. Whether clinicians'
-confidence is actually affected is an empirical question we did not study. On this dataset, a ViT-B/16 deployed with Grad-CAM would have produced exactly
-that. Where explanations are shown to clinicians, their spatial agreement with
-expert annotation should be measured and reported, not assumed — and measured
-against chance, since otherwise plausible-looking numbers can mean nothing.
+interface, and a map at chance level may not be a neutral addition: it can offer
+the appearance of a reason where our measurements find none. A ViT-B/16 deployed
+with Grad-CAM would have done exactly that on this dataset. Whether clinicians'
+confidence is actually affected is an empirical question we did not study. Where
+explanations are shown to clinicians, their spatial agreement with expert
+annotation should be measured and reported, not assumed — and measured against
+chance, since otherwise plausible-looking numbers can mean nothing.

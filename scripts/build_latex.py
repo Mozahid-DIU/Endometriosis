@@ -91,6 +91,12 @@ SECTION_LABELS = {
 # "Section 4.4" and the like, written before the subsections had labels. Both
 # dicts follow the order of the subsections in 05_results.md; adding one there
 # shifts every number after it, so these are the two places to update.
+# A literal "~" in the markdown is escaped to 	extasciitilde{} before these
+# patterns run, which silently stopped "Section~4.6" being a cross-reference and
+# printed the tilde instead. Matching both spellings costs nothing and removes a
+# defect that neither the build nor the checkers would have reported.
+SECTION_PREFIX = r"Section(?:~|\\textasciitilde\{\})?"
+
 SUBSECTION_REFS = {
     "3.1": "sec:dataset", "3.2": "sec:grouping", "3.3": "sec:models",
     "3.4": "sec:evaluation", "3.5": "sec:statistics", "3.6": "sec:explainability",
@@ -204,7 +210,7 @@ def inline(text: str) -> str:
     text = re.sub(r"\*\*(.+?)\*\*", lambda m: r"\textbf{" + m.group(1) + "}", text)
     text = re.sub(r"\*([^*]+)\*", lambda m: r"\emph{" + m.group(1) + "}", text)
     text = re.sub(r"\x00CITE(\d+)\x00", lambda m: stash[int(m.group(1))], text)
-    text = re.sub(r"Fig\.~?\s*(\d)",
+    text = re.sub(r"Fig\.(?:~|\\textasciitilde\{\})?\s*(\d)",
                   lambda m: (r"Fig.~\ref{" + FIGURE_NUMBER[m.group(1)] + "}"
                              if m.group(1) in FIGURE_NUMBER else m.group(0)), text)
     def subsection(match: re.Match) -> str:
@@ -220,8 +226,8 @@ def inline(text: str) -> str:
             return match.group(0)
         return r"Section~\ref{" + SUBSECTION_REFS[number] + "}"
 
-    text = re.sub(r"Section~?\s*(\d\.\d)", subsection, text)
-    text = re.sub(r"Section~?\s*(\d)(?![\d.])",
+    text = re.sub(SECTION_PREFIX + r"\s*(\d\.\d)", subsection, text)
+    text = re.sub(SECTION_PREFIX + r"\s*(\d)(?![\d.])",
                   lambda m: (r"Section~\ref{" + SECTION_ORDER[int(m.group(1)) - 1] + "}"
                              if 1 <= int(m.group(1)) <= len(SECTION_ORDER) else m.group(0)),
                   text)
