@@ -60,7 +60,7 @@ Yours sincerely,
 Khorshed Alam Mozahid
 Department of Software Engineering, Daffodil International University
 Dhaka, Bangladesh
-khalashi23105341014@diu.edu.bd
+mozahid2305341228@diu.edu.bd
 
 on behalf of
 Abdullah Al Amin, Department of Computer and Information Science,

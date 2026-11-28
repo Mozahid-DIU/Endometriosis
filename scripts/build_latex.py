@@ -32,7 +32,9 @@ TITLE = ("Comparative Analysis of CNN and Vision Transformer Architectures for "
 # affiliation; elsarticle pairs them by that label, not by position.
 AUTHOR = "\n".join([
     r"\author[diu]{Khorshed Alam Mozahid\corref{cor1}}",
+    r"\ead{mozahid2305341228@diu.edu.bd}",
     r"\author[ualr]{Abdullah Al Amin}",
+    r"\ead{asdfgalamin@gmail.com}",
 ])
 AFFILIATION = "\n".join([
     r"\affiliation[diu]{organization={Department of Software Engineering, "
@@ -42,7 +44,7 @@ AFFILIATION = "\n".join([
     r"state={Arkansas}, country={USA}}",
 ])
 CORRESPONDING = (r"\cortext[cor1]{Corresponding author: "
-                 r"khalashi23105341014@diu.edu.bd}")
+                 r"mozahid2305341228@diu.edu.bd}")
 
 # Figures in the order the manuscript cites them. Fig. N in the text maps to the
 # Nth entry here, so this list and the text must stay in step.
