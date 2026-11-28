@@ -18,13 +18,15 @@ the segment rather than the recording. Two analyst choices — how to aggregate
 folds, and what counts as one surgery — each move the answer further than the
 architectures move it.
 
-Second, explanation quality did separate them, decisively and in the opposite
-direction: EfficientNet-B0 is the only model whose maps exceed a centre-of-image
-baseline on IoU, ResNet50's are indistinguishable from that baseline, and
-ViT-B/16's are indistinguishable from chance on all three measures — a result
-attention rollout does not repair, and one that holds across the full range of
-widths we gave the baseline. Unlike the classification ordering, this one did not
-move under any of the choices we varied.
+Second, explanation quality did separate them, and in the opposite direction:
+EfficientNet-B0 is the only model whose maps exceed a centre-of-image baseline
+on IoU, ResNet50's are indistinguishable from that baseline, and ViT-B/16's
+Grad-CAM is indistinguishable from chance on all three measures. Attention
+rollout does not repair this; it falls below the area-matched random floor.
+The gap between the two CNNs and the transformer is wide, it holds across the
+full range of widths we gave the baseline, and no choice we varied moved it.
+Which of the two CNNs explains better is a narrower question, and the measures
+answer it differently.
 
 Third, the two properties therefore do not order the architectures the same way,
 so a model chosen on AUC alone may be the one whose explanations carry least

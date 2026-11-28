@@ -4,19 +4,23 @@
 
 The central result is a dissociation. ViT-B/16 is never placed below another
 architecture on AUC, and on the within-fold analysis it is the one model
-established as better than another — yet its saliency maps are indistinguishable
-from chance on all three localization measures. EfficientNet-B0 sits at the
+established as better than another — yet its Grad-CAM maps are indistinguishable
+from chance on all three localization measures, and the transformer-native
+alternative does worse. EfficientNet-B0 sits at the
 bottom on AUC under both aggregations, yet it is the only model whose maps exceed
 a centred-Gaussian baseline on IoU. Ranking by discrimination and ranking by
 explanation quality do not agree.
 
 The two rankings also differ in how firmly they are held. Which classification
 difference the data support changed when we changed how folds were aggregated,
-and changed again under a different grouping rule; the localization ordering held
-across three measures, six pairwise comparisons, and every width we gave the
-centre prior. Where the architectures are concerned, this study is far more
-certain about which model explains well than about which model classifies well —
-the reverse of how such comparisons are usually reported.
+and changed again under a different grouping rule. The separation of both CNNs
+from ViT-B/16 held on all three measures, across the six pairwise tests of IoU,
+and at every width we gave the centre prior. What the measures do not settle is
+the order of the two CNNs: IoU and Pointing Game place EfficientNet-B0 first,
+Coverage places ResNet50 first, and we did not test that difference. This study
+is therefore more certain about which family explains well than about which
+model classifies well — the reverse of how such comparisons are usually
+reported.
 
 This matters because the two are routinely treated as one. A paper that reports a
 strong AUC and prints a few heat maps invites the reading that the model has
@@ -45,7 +49,8 @@ lesion does not prove the model used lesion evidence, and a map that does not
 overlap it does not prove the model ignored the lesion: the map may simply be a poor
 summary of the computation. The honest claim is narrower than "EfficientNet-B0
 reasons about lesions": its maps agree with expert annotations more than the
-alternatives do, and ViT-B/16's maps agree no more than chance.
+alternatives do, ViT-B/16's Grad-CAM agrees no more than chance, and its
+rollout maps agree less than a random region of the same size.
 
 The chance references are what make these numbers interpretable, and we would argue
 for them as standard practice. Lesions cover 7.2% of a frame here, so an

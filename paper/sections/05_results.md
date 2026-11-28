@@ -289,8 +289,9 @@ instrument surfaces.
 Read with Tables 2 and 4, these results separate two properties that are often
 assumed to travel together. ViT-B/16 is never placed below another architecture
 on AUC under either aggregation, and under one of them it is the only model
-established as better than another — yet its explanations are indistinguishable
-from chance on all three measures. EfficientNet-B0 is the model both analyses
+established as better than another — yet its Grad-CAM is indistinguishable
+from chance on all three measures, and attention rollout does worse than that.
+EfficientNet-B0 is the model both analyses
 place at the bottom on AUC, and it is the only one whose explanations exceed a
 centre-of-image baseline. The disagreement between the two aggregations is
 itself part of the contrast: the classification ordering moved when we changed
