@@ -83,134 +83,78 @@ def arrow(ax, start, end, *, rad=0.0):
         connectionstyle=f"arc3,rad={rad}", shrinkA=1.5, shrinkB=1.5))
 
 
-def band(ax, y, h, label):
-    """A stage: light panel across the width, rotated label down the left."""
+def stage(ax, x, y, w, h, title, body, *, edge=EDGE, face="white", lw=0.9):
+    """A stage box: one bold line, one or two short lines under it."""
     ax.add_patch(FancyBboxPatch(
-        (6.5, y), 93.5 - 6.5, h, boxstyle="round,pad=0,rounding_size=1.2",
-        linewidth=0, facecolor=PANEL, zorder=1))
-    ax.text(4.4, y + h / 2, label, ha="center", va="center", rotation=90,
-            fontsize=7.2, color=INK_SOFT, fontweight="bold", zorder=3)
-
-
-def note(ax, y, text, size=6.5):
-    """An explanatory line, always inside its own band and clear of arrows."""
-    ax.text(50, y, text, ha="center", va="center", fontsize=size,
-            color=INK_SOFT, linespacing=1.5, zorder=3)
+        (x, y), w, h, boxstyle="round,pad=0,rounding_size=1.6",
+        linewidth=lw, edgecolor=edge, facecolor=face, zorder=2))
+    ax.text(x + w / 2, y + h - 5.5, title, ha="center", va="top",
+            fontsize=7.6, fontweight="bold", zorder=3)
+    ax.text(x + w / 2, y + (h - 8.5) / 2, body, ha="center", va="center",
+            fontsize=6.6, color=INK_SOFT, linespacing=1.5, zorder=3)
 
 
 def build() -> plt.Figure:
-    # Bands occupy fixed vertical slices and every arrow between them runs in
-    # the gap, which is kept empty. The first draft put the notes under the
-    # boxes and the arrows straight through them.
-    fig, ax = plt.subplots(figsize=(6.3, 7.5))
+    """Two rows, landscape, detail in the caption.
+
+    The first version put every number inside the boxes and ran to 6.3 by 7.5
+    inches - a poster, not a figure. A methodology diagram carries the
+    structure; the caption carries the detail. This keeps the two things the
+    prose cannot show at a glance (the unit kept whole is the surgery, and the
+    same fifteen fits are read out two ways) and sheds the rest.
+    """
+    fig, ax = plt.subplots(figsize=(6.3, 3.05))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
 
-    # ---------------------------------------------------------------- data
-    band(ax, 84.0, 15.0, "Data")
-    box(ax, 9, 89.3, 24, 7.8, "GLENDA v1.5",
-        "373 pathology frames\n13,438 no-pathology")
-    box(ax, 38, 89.3, 24, 7.8, "Balanced subset",
-        "373 + 373\n= 746 frames")
-    box(ax, 67, 89.3, 24, 7.8, "Grouped by surgery",
-        "122 surgeries:\n102 cases + 20 recordings")
-    arrow(ax, (33, 93.2), (38, 93.2))
-    arrow(ax, (62, 93.2), (67, 93.2))
-    note(ax, 86.6, "no-pathology frames drawn round-robin over 27 segment "
-                   "folders; the segment suffix is stripped, so those 27\n"
-                   "folders are 20 recordings and no recording can land on "
-                   "both sides of a split")
+    # --- row one: data to fits -----------------------------------------
+    top, h = 62.0, 30.0
+    stage(ax, 1.0, top, 21.5, h, "GLENDA v1.5",
+          "373 pathology\n13,438 no-pathology")
+    stage(ax, 26.5, top, 21.5, h, "Balanced subset",
+          "746 frames from\n122 surgeries")
+    stage(ax, 52.0, top, 21.5, h, "5-fold CV",
+          "grouped by surgery,\nnever by frame")
+    stage(ax, 77.5, top, 21.5, h, "15 fits", "")
+    for x in (22.5, 48.0, 73.5):
+        arrow(ax, (x, top + h / 2), (x + 4.0, top + h / 2))
 
-    # ----------------------------------------------------------- partition
-    arrow(ax, (50, 84.0), (50, 81.0))
-    band(ax, 59.5, 21.5, "Partition")
-    box(ax, 9, 74.8, 82, 4.8,
-        "StratifiedGroupKFold, 5 folds, grouped by surgery")
-    note(ax, 71.9, "no surgery appears in more than one of train, validation "
-                   "and test, and the five test portions tile the data\n"
-                   "exactly once; test portions hold 125 to 179 frames, with "
-                   "pathology prevalence from 37.8% to 66.4%")
+    # The architectures named in the colours the other six figures give them,
+    # rather than bare colour chips: a swatch with no label is decoration, and
+    # the name costs the same space.
+    for i, name in enumerate(["ResNet50", "EfficientNet-B0", "ViT-B/16"]):
+        ax.text(88.25, top + 17.0 - i * 5.4, name, ha="center", va="center",
+                fontsize=6.6, color=COLOR[name], fontweight="bold", zorder=3)
 
-    # the five folds, each a strip of train / validation / test
-    strip_y, strip_h, left, total = 65.6, 4.2, 13.0, 74.0
-    for i in range(5):
-        x = left + i * (total / 5)
-        w = total / 5 - 1.8
-        for frac_start, frac_w, face in ((0.00, 0.64, "white"),
-                                         (0.64, 0.13, "#dedcd7"),
-                                         (0.77, 0.23, INK_SOFT)):
-            ax.add_patch(FancyBboxPatch(
-                (x + w * frac_start, strip_y), w * frac_w, strip_h,
-                boxstyle="round,pad=0,rounding_size=0.45",
-                linewidth=0.7, edgecolor=EDGE, facecolor=face, zorder=2))
-        ax.text(x + w / 2, strip_y - 1.8, f"fold {i}", ha="center",
-                va="center", fontsize=6.2, color=INK_SOFT, zorder=3)
+    # --- the branch ------------------------------------------------------
+    ax.plot([88.25, 88.25], [top, 55.0], color=INK_SOFT, lw=0.9, zorder=3)
+    ax.plot([24.0, 88.25], [55.0, 55.0], color=INK_SOFT, lw=0.9, zorder=3)
+    arrow(ax, (24.0, 55.0), (24.0, 48.0))
+    arrow(ax, (70.0, 55.0), (70.0, 48.0))
 
-    # A legend, because the validation sliver is too narrow to label in place.
-    # It sits alone on its row: the first version shared the row with the fold
-    # sizes and the two collided.
-    for i, (face, text) in enumerate((("white", "train"), ("#dedcd7", "val"),
-                                      (INK_SOFT, "test"))):
-        x = 36.5 + i * 11.5
-        ax.add_patch(FancyBboxPatch(
-            (x, 60.9), 2.6, 1.9, boxstyle="round,pad=0,rounding_size=0.3",
-            linewidth=0.7, edgecolor=EDGE, facecolor=face, zorder=3))
-        ax.text(x + 3.4, 61.85, text, ha="left", va="center", fontsize=6.2,
-                color=INK_SOFT, zorder=3)
+    # --- row two: the two readouts ---------------------------------------
+    low, h2 = 18.0, 30.0
+    stage(ax, 1.0, low, 46.0, h2, "Classification",
+          "each frame scored once by the model that never saw its\n"
+          "surgery, read two ways: pooled out-of-fold (primary)\n"
+          "and within each fold (sensitivity)")
+    stage(ax, 53.0, low, 46.0, h2, "Explanation",
+          "Grad-CAM for all three and attention rollout for the\n"
+          "transformer, scored on 373 pathology frames against\n"
+          "the expert masks and two reference levels")
 
-    # ------------------------------------------------------------ training
-    arrow(ax, (50, 59.5), (50, 56.5))
-    band(ax, 41.0, 15.5, "Training")
-    names = ["ResNet50", "EfficientNet-B0", "ViT-B/16"]
-    detail = ["25.6M parameters\nlr 1e-4", "5.3M parameters\nlr 1e-4",
-              "86M parameters\nlr 2e-5"]
-    for i, (name, sub) in enumerate(zip(names, detail)):
-        box(ax, 9 + i * 28.5, 47.6, 25, 7.6, name, sub,
-            edge=COLOR[name], lw=1.3)
-    note(ax, 44.0, "ImageNet-pretrained and fully fine-tuned at 224x224; Adam, "
-                   "batch 32, at most 30 epochs,\nearly stopping on validation "
-                   "AUC with patience 6; identical settings and seeds "
-                   "throughout")
+    # --- footer -----------------------------------------------------------
+    for x in (24.0, 76.0):
+        arrow(ax, (x, low), (x, 12.0))
+    ax.add_patch(FancyBboxPatch(
+        (1.0, 1.5), 98.0, 10.0, boxstyle="round,pad=0,rounding_size=1.6",
+        linewidth=0, facecolor=PANEL, zorder=2))
+    ax.text(50, 6.5, "all intervals and tests resample whole surgeries "
+                     "(10,000 draws), Holm-corrected within each family",
+            ha="center", va="center", fontsize=6.8, color=INK_SOFT, zorder=3)
 
-    # ---------------------------------------------------------- evaluation
-    ax.text(50, 38.4, "15 fits  =  3 architectures  x  5 folds", ha="center",
-            va="center", fontsize=7.6, fontweight="bold", zorder=3)
-    arrow(ax, (38, 37.6), (28.5, 35.0))
-    arrow(ax, (62, 37.6), (71.5, 35.0))
-
-    band(ax, 13.0, 22.0, "Evaluation")
-    box(ax, 9, 27.6, 39, 7.4, "Classification",
-        "every frame predicted once, by the\nmodel that never saw its surgery")
-    box(ax, 52, 27.6, 39, 7.4, "Explanation",
-        "Grad-CAM for all three, and attention\nrollout for the transformer")
-
-    arrow(ax, (28.5, 27.6), (18.5, 25.1))
-    arrow(ax, (28.5, 27.6), (38.5, 25.1))
-    arrow(ax, (71.5, 27.6), (71.5, 25.1))
-
-    box(ax, 9, 15.6, 19, 9.5, "Pooled",
-        "out-of-fold over\nall 746 frames\n(pre-specified\nprimary)",
-        body_size=6.3)
-    box(ax, 29, 15.6, 19, 9.5, "Within-fold",
-        "inside each fold,\nthen averaged\n(sensitivity\nanalysis)",
-        body_size=6.3)
-    box(ax, 52, 15.6, 39, 9.5, "IoU / Pointing Game / Coverage",
-        "all 373 pathology frames against the expert masks,\n"
-        "each measure read against an area-matched random\n"
-        "region and a centre-of-image prior",
-        body_size=6.3)
-
-    # ----------------------------------------------------------- inference
-    arrow(ax, (28.5, 15.6), (28.5, 11.4))
-    arrow(ax, (71.5, 15.6), (71.5, 11.4))
-    box(ax, 9, 3.6, 82, 7.8, "Surgery-level bootstrap",
-        "10,000 resamples of whole surgeries, drawn separately by class so "
-        "both appear in every resample;\nHolm correction within each "
-        "pre-specified family of tests",
-        face=PANEL, edge=EDGE)
-
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.995, bottom=0.005)
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
     return fig
 
 
