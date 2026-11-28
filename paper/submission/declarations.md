@@ -1,8 +1,8 @@
 # Declarations
 
 These go into the submission system, not into the manuscript. Each heading
-below is one field or one upload. One of them is marked TO CONFIRM, because
-only the authors can supply the answer.
+below is one field or one upload. Everything is settled except the reviewer
+emails, which have to be looked up rather than guessed.
 
 ---
 
@@ -83,10 +83,39 @@ rather than leaving the field blank:
 
 ## Suggested reviewers
 
-**TO CONFIRM.** The journal asks for several, with institutional email
-addresses, and sets conditions: not colleagues, no co-authorship or
-collaboration in the last three years, and based in countries other than the
-authors'. Candidates would sensibly come from the groups behind the GLENDA
-dataset and the prior laparoscopy work this paper builds on, but the authors
-must choose them — the editor checks for undeclared ties, and a suggestion that
-turns out to be a collaborator reflects on the submission.
+Three candidates, each an author of work this paper cites and builds on, each
+in a country neither author works in, and none a collaborator of ours.
+
+**1. Prof. Klaus Schoeffmann** — Institute of Information Technology,
+University of Klagenfurt, Austria.
+Co-created GLENDA and published the lesion detection and localization work on
+it ([ref_a4], [ref_a3]). Closest possible match to the dataset and the task.
+_Email: on the GLENDA paper's title page, or the Klagenfurt ITEC staff page._
+
+**2. Dr Mahmoud Elbattah** — University of the West of England, Bristol,
+United Kingdom.
+Author of the only prior GLENDA study combining classification with
+explainability ([ref_a1]), which this paper compares itself to throughout.
+_Email: on that paper, which is open access in BioMedInformatics._
+
+**3. Dr Andrey Bondarenko** — Riga Technical University, Latvia.
+Co-author of the laparoscopic detector comparison that addresses
+surgery-level leakage directly ([ref_a6]), the one prior study to take the
+grouping problem seriously.
+_Email: on that paper, which is open access in Diagnostics._
+
+**Before submitting these, do three things.**
+
+Look each email up rather than guessing it. A guessed academic address either
+bounces or reaches the wrong person, and the editor sees both.
+
+Confirm the affiliations are current. People move, and the ones above are
+taken from the papers, which may be a year or two old.
+
+Know what you are asking for. Two of these three are people whose work this
+paper criticises: we argue that the prior GLENDA explainability study reports
+no reference level and does not state its grouping unit, and that the way
+GLENDA is distributed invites the leakage we document. Suggesting them is
+legitimate and they are the best-qualified readers, but expect a demanding
+review. If that is not wanted, the editor will find reviewers without
+suggestions; the field is small, and these are the people in it.
