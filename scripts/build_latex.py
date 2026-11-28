@@ -28,9 +28,21 @@ TITLE = ("Comparative Analysis of CNN and Vision Transformer Architectures for "
          "Explainable Endometriosis Classification in Laparoscopic Images")
 
 # Fill these in before submitting; they are deliberately obvious placeholders.
-AUTHOR = r"\author{FIRST LAST\corref{cor1}}"
-AFFILIATION = r"\affiliation{organization={DEPARTMENT, INSTITUTION}, city={CITY}, country={COUNTRY}}"
-CORRESPONDING = r"\cortext[cor1]{Corresponding author: EMAIL}"
+# Two authors at two institutions, so each name carries the label of its own
+# affiliation; elsarticle pairs them by that label, not by position.
+AUTHOR = "\n".join([
+    r"\author[diu]{Khorshed Alam Mozahid\corref{cor1}}",
+    r"\author[ualr]{Abdullah Al Amin}",
+])
+AFFILIATION = "\n".join([
+    r"\affiliation[diu]{organization={Department of Software Engineering, "
+    r"Daffodil International University}, city={Dhaka}, country={Bangladesh}}",
+    r"\affiliation[ualr]{organization={Department of Computer and Information "
+    r"Science, University of Arkansas at Little Rock}, city={Little Rock}, "
+    r"state={Arkansas}, country={USA}}",
+])
+CORRESPONDING = (r"\cortext[cor1]{Corresponding author: "
+                 r"khalashi23105341014@diu.edu.bd}")
 
 # Figures in the order the manuscript cites them. Fig. N in the text maps to the
 # Nth entry here, so this list and the text must stay in step.
@@ -510,7 +522,14 @@ def main() -> None:
         for ch in stray:
             line = next(n for n, l in enumerate(tex.splitlines(), 1) if ch in l)
             print(f"    U+{ord(ch):04X}  first on line {line}")
-    print("\n  Fill in the author block in main.tex before submitting.")
+    # Printed unconditionally until the block was filled in, which made it
+    # something to scroll past rather than read. A reminder that fires when
+    # there is nothing to remind about trains you to ignore the next one.
+    placeholders = [word for word in ("FIRST LAST", "DEPARTMENT", "INSTITUTION",
+                                      "CITY", "COUNTRY", "EMAIL") if word in tex]
+    if placeholders:
+        print("\n  Author block still has placeholders: "
+              + ", ".join(placeholders))
 
 
 if __name__ == "__main__":
