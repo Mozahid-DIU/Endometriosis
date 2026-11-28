@@ -103,7 +103,16 @@ def main() -> int:
         print(f"\n{len(problems)} problem(s):")
         print("\n".join(problems))
         return 1
-    print("\nNothing to fix. The author block still needs filling in by hand.")
+    # This used to assert the author block was unfilled whatever the file
+    # said. It has been filled since, so the line was telling the reader to
+    # do something already done - and a check that cries wolf gets skimmed.
+    leftover = [word for word in ("FIRST LAST", "DEPARTMENT", "INSTITUTION",
+                                  "CITY", "COUNTRY", "EMAIL") if word in tex]
+    if leftover:
+        print("\nNothing to fix, except the author block: "
+              + ", ".join(leftover) + " still to fill in.")
+    else:
+        print("\nNothing to fix.")
     return 0
 
 

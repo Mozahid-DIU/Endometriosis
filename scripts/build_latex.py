@@ -51,6 +51,19 @@ CORRESPONDING = (r"\cortext[cor1]{Corresponding author: "
 # Figures in the order the manuscript cites them. Fig. N in the text maps to the
 # Nth entry here, so this list and the text must stay in step.
 FIGURES = [
+    ("fig_methodology.pdf", "fig:methodology",
+     "Study design. All 373 GLENDA pathology frames, each with its expert "
+     "mask outlined, are paired with 373 no-pathology frames drawn "
+     "round-robin over 27 segment folders; stripping the segment suffix "
+     "makes those 27 folders 20 recordings, and the 746 frames come from 122 "
+     "surgeries in all. Training augmentation is applied to training frames "
+     "only, as shown; validation and test frames are resized and normalised "
+     "and nothing more. Partitioning is \\texttt{StratifiedGroupKFold} with "
+     "five folds grouped by surgery, with a group-wise inner split for early "
+     "stopping, so every frame is predicted once by a model that never saw "
+     "its surgery. The same 15 fits are read out twice on the classification "
+     "side, pooled and within fold, because pooling assumes a comparability "
+     "between fold models that we do not verify."),
     ("fig_dataset_folds.pdf", "fig:folds",
      "Fold composition. Each bar is one cross-validation fold, split into "
      "endometriosis and no-pathology frames, with the pathology share and the "
@@ -90,9 +103,10 @@ FIGURES = [
 # "Fig. N" as the markdown writes it, mapped to a label. Kept explicit rather
 # than read off the position in FIGURES, so that moving an entry in that list
 # cannot silently repoint every cross-reference.
-FIGURE_NUMBER = {"1": "fig:folds", "2": "fig:confusion", "3": "fig:cvauc",
-                 "4": "fig:roc", "5": "fig:localization", "6": "fig:overlays",
-                 "7": "fig:errors"}
+FIGURE_NUMBER = {"1": "fig:methodology", "2": "fig:folds",
+                 "3": "fig:confusion", "4": "fig:cvauc", "5": "fig:roc",
+                 "6": "fig:localization", "7": "fig:overlays",
+                 "8": "fig:errors"}
 
 SECTION_LABELS = {
     "02_introduction": "sec:intro",

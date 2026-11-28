@@ -268,6 +268,8 @@ which architecture appears best.
 
 ## Methodology
 
+Fig. 1 summarises the design: what the frames look like, what training does to them, and how the protocol runs.
+
 ### Dataset
 
 We use GLENDA v1.5 [ref_a4], a public dataset of frames extracted from gynecologic
@@ -522,17 +524,17 @@ saw its surgery.
 | EfficientNet-B0 | 0.761 | 0.712 | **0.877** | 0.786 | 0.851 [0.776–0.916] |
 | ViT-B/16 | **0.827** | **0.810** | 0.855 | **0.832** | 0.896 [0.832–0.944] |
 
-The pooled ROC curves are shown in Fig. 4.
+The pooled ROC curves are shown in Fig. 5.
 
 All three models recall endometriosis frames at a similar rate (0.855–0.877) and
 differ mainly in how many normal frames they call positive. The pooled confusion
-counts (Fig. 2), out of 373 frames per class, are: ResNet50 TP 320, FN 53, FP 87, TN 286;
+counts (Fig. 3), out of 373 frames per class, are: ResNet50 TP 320, FN 53, FP 87, TN 286;
 EfficientNet-B0 TP 327, FN 46, FP 132, TN 241; ViT-B/16 TP 319, FN 54, FP 75,
 TN 298.
 
 Threshold-dependent metrics vary more across folds than ROC-AUC does. Fold
 prevalence is a likely contributor — because whole surgeries are kept together, the
-share of pathology frames in a fold ranges from 37.8% to 66.4% (Fig. 1), which moves
+share of pathology frames in a fold ranges from 37.8% to 66.4% (Fig. 2), which moves
 where a fixed 0.5 threshold sits on the score distribution. Fold-level AUC also
 varies (0.751–0.989 across all fits), so prevalence is not the only source of
 variation. ROC-AUC is used as the primary metric because it is threshold-free;
@@ -646,7 +648,7 @@ literature — ranked them ResNet50 (AUC 0.915), ViT-B/16 (0.860), EfficientNet-
 (0.833). Grouped cross-validation gives ResNet50 0.900, ViT-B/16 0.896 and
 EfficientNet-B0 0.851 pooled: ViT-B/16 moves from clearly second to indistinguishable from first,
 and the apparent 0.08 gap between ResNet50 and EfficientNet-B0 narrows to 0.048.
-Fig. 3 places the single-split value beside the five fold-level values for each
+Fig. 4 places the single-split value beside the five fold-level values for each
 model; ViT-B/16's single-split estimate falls below all five of its folds.
 
 A further ordering change arises from the grouping rule itself. GLENDA stores
@@ -683,7 +685,7 @@ normalised and thresholded exactly as a saliency map is, provides a competing
 baseline: it encodes the prior that lesions tend to lie mid-frame without looking at
 the image at all, and scores IoU 0.135, Pointing Game 0.274 and Coverage 0.119.
 
-Table 5 reports each method against the masks, and Fig. 5 plots those values
+Table 5 reports each method against the masks, and Fig. 6 plots those values
 against the two reference levels.
 
 **Table 5.** Localization against the expert masks (373 out-of-fold frames, 102
@@ -759,7 +761,7 @@ marginally above the 0.135 it scores at the σ = 0.25 × 224 we report, so the
 baseline we set is close to the most demanding version of itself. The sweep is
 released as `results/centre_prior_sigma.csv`.
 
-Fig. 6 shows frames at the best, median and worst of EfficientNet-B0's IoU
+Fig. 7 shows frames at the best, median and worst of EfficientNet-B0's IoU
 distribution. The CNN maps concentrate on a connected region near the lesion even in
 the median case, while both ViT-B/16 maps scatter across unrelated tissue and
 instrument surfaces.
@@ -780,7 +782,7 @@ widths. Section 5 takes up what the two together do and do not license.
 
 Errors are not spread evenly over the dataset. Of the surgeries contributing at
 least five frames, those with the highest misclassification rate are predominantly
-no-pathology recordings (Fig. 7), where every model misclassifies a large share of
+no-pathology recordings (Fig. 8), where every model misclassifies a large share of
 the frames. The dominant failure mode is therefore a systematic false positive on
 healthy tissue in particular recordings rather than scattered errors or missed
 lesions. Since the folds are grouped by surgery these frames were never seen in

@@ -1,5 +1,7 @@
 ## Methodology
 
+Fig. 1 summarises the design: what the frames look like, what training does to them, and how the protocol runs.
+
 ### Dataset
 
 We use GLENDA v1.5 [ref_a4], a public dataset of frames extracted from gynecologic
