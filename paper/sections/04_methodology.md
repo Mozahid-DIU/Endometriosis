@@ -200,7 +200,7 @@ on data from surgeries it never saw.
 
 The dataset-construction script, the training and evaluation notebook, the split
 manifest, the per-image predictions and saliency scores, and every analysis and
-figure script are released at `github.com/Mozahid-DIU/Endometriosis`. Each run
+figure script are archived under the MIT licence at `doi.org/10.5281/zenodo.24660995` [ref_zenodo]. Each run
 records a hash of its frame-to-fold assignment, so results computed under different
 groupings cannot be combined by accident. Seeds are fixed and cuDNN is restricted to
 deterministic algorithms, which makes a re-run reproducible **within the tested

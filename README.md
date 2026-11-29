@@ -155,6 +155,24 @@ This work uses the public **GLENDA** dataset (Leibetseder et al., *GLENDA: Gynec
 
 *For research purposes only. Not a medical device. Nothing here is validated for clinical use: there is no calibration analysis, no decision-curve analysis, no external validation and no clinical evaluation.*
 
-## Author
+## Licence
 
-**Mozahid**, [@Mozahid-DIU](https://github.com/Mozahid-DIU)
+The code, scripts, notebooks and derived result files here are under the
+[MIT licence](LICENSE). The GLENDA dataset is not redistributed and comes from
+ITEC, Universität Klagenfurt under its own terms; the laparoscopy frames that
+appear inside generated figures are covered by those terms, not by the MIT
+licence.
+
+## Citation
+
+Archived at [10.5281/zenodo.24660995](https://doi.org/10.5281/zenodo.24660995)
+(this version) — [10.5281/zenodo.24660994](https://doi.org/10.5281/zenodo.24660994)
+always resolves to the latest.
+
+## Authors
+
+**Khorshed Alam Mozahid**, [@Mozahid-DIU](https://github.com/Mozahid-DIU) —
+Department of Software Engineering, Daffodil International University
+
+**Abdullah Al Amin** — Department of Computer and Information Science,
+University of Arkansas at Little Rock

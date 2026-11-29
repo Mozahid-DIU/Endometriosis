@@ -165,7 +165,7 @@ Saliency maps are computed inside the cross-validation loop, immediately after e
 \subsection{Reproducibility}
 \label{sec:reproducibility}
 
-The dataset-construction script, the training and evaluation notebook, the split manifest, the per-image predictions and saliency scores, and every analysis and figure script are released at \url{github.com/Mozahid-DIU/Endometriosis}. Each run records a hash of its frame-to-fold assignment, so results computed under different groupings cannot be combined by accident. Seeds are fixed and cuDNN is restricted to deterministic algorithms, which makes a re-run reproducible \textbf{within the tested environment} (Google Colab, Tesla T4, PyTorch 2.x); we do not claim bitwise reproducibility on other hardware or library versions.
+The dataset-construction script, the training and evaluation notebook, the split manifest, the per-image predictions and saliency scores, and every analysis and figure script are archived under the MIT licence at \url{doi.org/10.5281/zenodo.24660995} \cite{ref_zenodo}. Each run records a hash of its frame-to-fold assignment, so results computed under different groupings cannot be combined by accident. Seeds are fixed and cuDNN is restricted to deterministic algorithms, which makes a re-run reproducible \textbf{within the tested environment} (Google Colab, Tesla T4, PyTorch 2.x); we do not claim bitwise reproducibility on other hardware or library versions.
 
 \section{Results}
 \label{sec:results}
@@ -523,7 +523,7 @@ During the preparation of this work the authors used Claude (Anthropic) to write
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 \section*{Data availability}
-GLENDA v1.5 is distributed by its maintainers at ITEC, University of Klagenfurt, on request. The dataset-construction script, the split manifest with its fold-assignment hash, the per-image out-of-fold predictions, the per-image saliency scores, and every analysis and figure script are released at \url{github.com/Mozahid-DIU/Endometriosis}. We do not redistribute GLENDA itself.
+GLENDA v1.5 is distributed by its maintainers at ITEC, University of Klagenfurt, on request. The dataset-construction script, the split manifest with its fold-assignment hash, the per-image out-of-fold predictions, the per-image saliency scores, and every analysis and figure script are archived at \url{https://doi.org/10.5281/zenodo.24660995} and developed at \url{github.com/Mozahid-DIU/Endometriosis}, under the MIT licence. We do not redistribute GLENDA itself.
 
 \section*{Funding}
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.

@@ -187,8 +187,9 @@ BACK_MATTER = "\n".join([
     "Klagenfurt, on request. The dataset-construction script, the split "
     "manifest with its fold-assignment hash, the per-image out-of-fold "
     "predictions, the per-image saliency scores, and every analysis and figure "
-    "script are released at \\url{github.com/Mozahid-DIU/Endometriosis}. We do "
-    "not redistribute GLENDA itself.",
+    "script are archived at \\url{https://doi.org/10.5281/zenodo.24660995} and "
+    "developed at \\url{github.com/Mozahid-DIU/Endometriosis}, under the MIT "
+    "licence. We do not redistribute GLENDA itself.",
     "",
     r"\section*{Funding}",
     "This research did not receive any specific grant from funding agencies "
