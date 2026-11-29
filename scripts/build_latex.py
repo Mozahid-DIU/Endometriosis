@@ -95,10 +95,16 @@ FIGURES = [
      "baseline and the dotted line the chance level for the Pointing Game."),
     ("fig_overlays.jpg", "fig:overlays",
      "Qualitative comparison on the best, median and worst frames of "
-     "EfficientNet-B0's IoU distribution. Columns: frame with the expert mask, "
-     "Grad-CAM for each architecture, and attention rollout for ViT-B/16. Maps "
-     "shown here come from the preliminary single-split models and are "
-     "illustrative; all reported numbers use the fold models."),
+     "EfficientNet-B0's IoU distribution over all 373 pathology frames "
+     "(0.69, 0.10 and 0.00). Columns: the frame with the expert mask, "
+     "Grad-CAM for each architecture, and attention rollout for ViT-B/16. "
+     "Every map is produced by the fold model that never saw that frame's "
+     "surgery, so these are the same models and the same computation behind "
+     "Tables 5 to 7. The three rows show what the distribution contains "
+     "rather than what it can do at its best: both CNNs sit on the lesion in "
+     "the first, land beside it in the second, and attend to the instrument "
+     "and surrounding tissue in the third, while ViT-B/16 is diffuse in all "
+     "three under either explanation method."),
     ("fig_error_clusters.pdf", "fig:errors",
      "Per-surgery error rate for the twelve hardest surgeries among those "
      "contributing at least five frames. Errors concentrate in particular "

@@ -124,6 +124,10 @@ REQUIRED_HEDGES = {
 
 CROSS_REFERENCE = re.compile(
     r"\b(Section|Sec\.|Fig\.|Figure|Table|Eq\.)\s*\d+(\.\d+)?[a-z]?", re.IGNORECASE)
+# A DOI is not a measurement. 10.5281/zenodo.24660995 parsed as "10.5281 at
+# four decimal places" and was reported as a number no result file contains,
+# which is true and useless.
+DOI = re.compile(r"\b10\.\d{4,9}/\S+")
 DECIMAL = re.compile(r"(?<![\w.])(\d+\.\d+)\s*(%?)")
 
 
@@ -181,7 +185,7 @@ def check_section(path: Path, known: set[float]) -> list[str]:
                 problems.append(f"  SUPERSEDED line {line_no}: \"{stale}\" - {why}"
                                 f"\n      {line.strip()[:100]}")
 
-        stripped = CROSS_REFERENCE.sub("", line)
+        stripped = DOI.sub("", CROSS_REFERENCE.sub("", line))
         for value, places in decimals_in(stripped):
             if value in {0.5, 1.0, 2.0, 5.0}:        # thresholds, not measurements
                 continue

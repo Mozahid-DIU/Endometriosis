@@ -296,10 +296,13 @@ marginally above the 0.135 it scores at the σ = 0.25 × 224 we report, so the
 baseline we set is close to the most demanding version of itself. The sweep is
 released as `results/centre_prior_sigma.csv`.
 
-Fig. 7 shows frames at the best, median and worst of EfficientNet-B0's IoU
-distribution. The CNN maps concentrate on a connected region near the lesion even in
-the median case, while both ViT-B/16 maps scatter across unrelated tissue and
-instrument surfaces.
+Fig. 7 shows the best, median and worst frames of EfficientNet-B0's IoU
+distribution, with every map drawn by the fold model that never saw that
+frame's surgery. The two CNNs produce a single connected region throughout:
+on the lesion at the best frame, beside it at the median, and on the
+instrument and the tissue around it at the worst. Both ViT-B/16 maps are
+scattered in all three, which is what an IoU indistinguishable from chance
+looks like when it is drawn rather than tabulated.
 
 Read with Tables 2 and 4, these results place the two properties in opposite
 orders. ViT-B/16 is never significantly below another architecture on AUC under either
