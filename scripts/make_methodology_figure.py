@@ -50,7 +50,8 @@ INK = "#0b0b0b"
 INK_SOFT = "#52514e"
 EDGE = "#c3c2be"
 PANEL = "#f4f3f0"
-LESION = "#2fd46a"          # on dark red tissue this is the one hue that reads
+LESION = "#ffd400"          # the lesion's own colour: not a model colour,
+                            # and the same in every figure that outlines one
 SEED = 42
 THUMB = 300                 # thumbnails are placed small; this caps the file
 

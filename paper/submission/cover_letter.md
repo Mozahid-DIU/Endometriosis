@@ -43,6 +43,14 @@ across all three localization measures and every width we gave the prior. We
 report the disagreement, and we kept the pre-specified analysis as primary
 rather than promoting the one that gives the cleaner result.
 
+The manuscript runs longer than the 5,000 words the guide suggests for a full
+paper. The length is method rather than discussion: the grouping comparison,
+the two aggregation rules, the chance references and their width sweep, and
+the leave-one-recording-out check each need their own space, and each is
+load-bearing for the conclusion. We have cut the repetition we could find and
+would rather discuss which analysis to move to supplementary material than
+shorten by dropping one.
+
 The work fits the journal's scope in biomedical image analysis and in the
 evaluation of machine learning methods for clinical data. It makes no clinical
 claim, and the manuscript says so explicitly.

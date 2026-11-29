@@ -63,7 +63,7 @@ def main() -> None:
 
         ax = axes[row, 0]
         ax.imshow(rgb)
-        ax.contour(mask, levels=[0.5], colors="#eb6834", linewidths=1.6)
+        ax.contour(mask, levels=[0.5], colors="#ffd400", linewidths=1.6)
         ax.imshow(np.ma.masked_where(mask == 0, mask), alpha=0.22, cmap="autumn")
 
         for col, name in enumerate(("ResNet50", "EfficientNet-B0", "ViT-B/16"), start=1):
@@ -97,7 +97,7 @@ def main() -> None:
         axes[row, 0].set_ylabel(f"{tag} case\nEfficientNet IoU {iou_v:.2f}",
                                 fontsize=8.2, color=INK_SOFT)
 
-    fig.text(0.5, 0.045, "Lesion outlined in white (orange on the frame). "
+    fig.text(0.5, 0.045, "Lesion outlined in yellow on the frame, white on the maps, where yellow falls inside the colour scale. "
                          "Warm colour = the region the model used for its decision.",
              ha="center", fontsize=8, color=INK_SOFT)
     fig.subplots_adjust(wspace=0.04, hspace=0.06)
