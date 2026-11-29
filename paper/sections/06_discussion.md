@@ -2,7 +2,7 @@
 
 ### Two properties that do not travel together
 
-The central result is a dissociation. ViT-B/16 is never placed below another
+The central result is a dissociation. ViT-B/16 is never placed significantly below another
 architecture on AUC, and on the within-fold analysis it is the one model
 established as better than another — yet its Grad-CAM maps are indistinguishable
 from chance on all three localization measures, and the transformer-native
@@ -14,10 +14,11 @@ explanation quality do not agree.
 The two rankings also differ in how firmly they are held. Which classification
 difference the data support changed when we changed how folds were aggregated,
 and changed again under a different grouping rule. The separation of both CNNs
-from ViT-B/16 held on all three measures, across the six pairwise tests of IoU,
-and at every width we gave the centre prior. What the measures do not settle is
-the order of the two CNNs: IoU and Pointing Game place EfficientNet-B0 first,
-Coverage places ResNet50 first, and we did not test that difference. This study
+from ViT-B/16 held on all three measures and across the six pairwise tests of
+IoU, and the verdicts against the centre prior held at every width we gave it.
+What the measures do not settle is the order of the two CNNs: IoU and Pointing
+Game place EfficientNet-B0 first, Coverage places ResNet50 first, and we tested
+the two CNNs against each other only on IoU. This study
 is therefore more certain about which family explains well than about which
 model classifies well — the reverse of how such comparisons are usually
 reported.
@@ -98,8 +99,10 @@ independent.
 
 ### Error structure and what it implies
 
-The failure mode is a systematic false positive on healthy tissue in particular
-recordings rather than a missed lesion. Since folds are grouped by surgery, those
+The largest failure mode is a systematic false positive on healthy tissue in
+particular recordings, though missed lesions account for a quarter to two fifths
+of each model's errors and cluster by case in the same way. Since folds are
+grouped by surgery, those
 frames were never trained on, so the clustering reflects something that differs
 between recordings. We did not measure what: illumination, tissue appearance,
 instrument presence and camera hardware are all plausible and all confounded in
@@ -124,10 +127,10 @@ feedback across a procedure.
 What the results do support is narrower. Under cross-validation grouped by
 surgery, endometriosis frames can be told from no-pathology frames well above
 chance on a few hundred annotated frames. Recall is the stronger half of the
-profile, but the errors that remain are false positives concentrated in
-particular healthy recordings (Section 4.6) — which is the half a screening use
-would feel most, and the half these twenty no-pathology recordings constrain
-least.
+profile, but most of what remains is false positives concentrated in particular
+healthy recordings (Section 4.6) — the half a screening use would feel most, and
+the half these twenty no-pathology recordings constrain least. Missed lesions are
+the smaller share of the errors but not a negligible one.
 
 The explanation findings carry a specific warning for deployment. If a system
 displays a heat map alongside its prediction, that map is part of the clinical

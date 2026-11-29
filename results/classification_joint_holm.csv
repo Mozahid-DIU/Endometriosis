@@ -1,0 +1,7 @@
+analysis,model_a,model_b,delta_auc,p_raw,p_holm_joint,survives_0.05
+within-fold,EfficientNet-B0,ViT-B/16,-0.0407,0.0022,0.0132,True
+pooled,ResNet50,EfficientNet-B0,0.0482,0.01,0.05,False
+pooled,EfficientNet-B0,ViT-B/16,-0.0444,0.0292,0.1168,False
+within-fold,ResNet50,ViT-B/16,-0.0226,0.042,0.126,False
+within-fold,ResNet50,EfficientNet-B0,0.0181,0.1704,0.3408,False
+pooled,ResNet50,ViT-B/16,0.0039,0.8694,0.8694,False

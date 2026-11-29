@@ -54,6 +54,7 @@ AUTHORITATIVE = [
     "iou_floor_validation.csv",
     "within_fold_auc.csv",
     "centre_prior_sigma.csv",
+    "classification_joint_holm.csv",
 ]
 
 # The manuscript contains sigma, Greek deltas and en dashes, and a Windows

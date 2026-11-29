@@ -106,7 +106,7 @@ agree.
 
 ROC-AUC is treated as the primary metric because it does not depend on the fixed
 0.5 threshold, so changes in fold prevalence do not move it the way they move
-accuracy and precision. Fold-level AUC still varies with case mix, and we do not
+accuracy, precision and F1. Fold-level AUC still varies with case mix, and we do not
 claim it is invariant across folds.
 
 ### Statistical analysis
@@ -127,14 +127,22 @@ informative, but it assumes independent pairs and therefore ignores the clusteri
 we label it frame-level and do not use it to support claims. *p*-values are
 Holm-corrected within each pre-specified family, and raw values are reported too,
 since an uncorrected interval excluding zero can sit beside a corrected *p* above
-0.05. The families are: the three pairwise classification comparisons; the three
-within-fold classification comparisons; the six pairwise localization
-comparisons; the eight localization-versus-reference comparisons; and the eight
-comparisons of Pointing Game and Coverage against chance. The two classification
-families are corrected separately, not jointly across six, because they are not
-six hypotheses: they are the same three, tested two ways on the same
-predictions. Correcting across both would penalise us for having checked our own
-assumption.
+0.05. The families are: the six classification comparisons of AUC, pooled and
+within-fold together; the three classification comparisons of accuracy; the six
+pairwise localization comparisons; the eight localization-versus-reference
+comparisons; and the eight comparisons of Pointing Game and Coverage against
+chance.
+
+An earlier version of this analysis treated the pooled and within-fold
+classification tests as two families of three, on the argument that they are
+the same three hypotheses tested two ways rather than six hypotheses. That
+argument holds only if one analysis supplies the finding and the other merely
+checks it. We report a verdict from each, so the selection a correction guards
+against is exactly the one available to us, and the family is six. The choice
+is not cosmetic: it decides whether the largest pooled difference clears 0.05,
+and a study whose subject is the influence of analyst choices should not let
+one settle its own headline. Both corrections are given in Section 4.2 so that
+a reader who prefers the narrower family can apply it.
 
 Training used cross-entropy loss without class weighting — the subset is balanced —
 and Adam with its torchvision defaults apart from the learning rate; scores are the

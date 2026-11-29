@@ -9,22 +9,23 @@ transformer, attention rollout — against GLENDA's expert lesion masks on every
 pathology frame, using the fold models that never saw those surgeries.
 
 Three results follow. First, classification separated the architectures only
-marginally, and not robustly. The pre-specified pooled analysis establishes a
-single difference, ResNet50 over EfficientNet-B0 (ΔAUC +0.048, *p* = 0.030);
-comparing the models inside each fold instead leaves that difference unsupported
-and establishes a different one, ViT-B/16 over EfficientNet-B0 (+0.041,
-*p* = 0.0066); and the ordering reverses again when the grouping unit is set to
-the segment rather than the recording. Two analyst choices — how to aggregate
-folds, and what counts as one surgery — each move the answer further than the
-architectures move it.
+marginally, and not robustly. Pooling the out-of-fold predictions favours
+ResNet50 over EfficientNet-B0 (ΔAUC +0.048); comparing the models inside each
+fold leaves that difference unsupported and favours ViT-B/16 over
+EfficientNet-B0 instead (+0.041); and the ordering rotates again when the
+grouping unit is set to the segment rather than the recording. Corrected across
+all six comparisons only the second survives, at *p* = 0.013, while the first
+reaches 0.0500 and does not. Two analyst choices — how to aggregate folds, and
+what counts as one surgery — each move the answer further than the architectures
+move it.
 
 Second, explanation quality did separate them, and in the opposite direction:
 EfficientNet-B0 is the only model whose maps exceed a centre-of-image baseline
 on IoU, ResNet50's are indistinguishable from that baseline, and ViT-B/16's
 Grad-CAM is indistinguishable from chance on all three measures. Attention
 rollout does not repair this; it falls below the area-matched random floor.
-The gap between the two CNNs and the transformer is wide, it holds across the
-full range of widths we gave the baseline, and no choice we varied moved it.
+The gap between the two CNNs and the transformer is wide, and the verdicts
+against that baseline hold across the full range of widths we gave it.
 Which of the two CNNs explains better is a narrower question, and the measures
 answer it differently.
 

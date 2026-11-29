@@ -61,7 +61,7 @@ variation. ROC-AUC is used as the primary metric because it is threshold-free;
 accuracy is reported for completeness and is not compared across folds.
 
 Because the evaluation set is balanced 1:1 while the source dataset is distributed
-at roughly 1:36, the precision and accuracy values above describe behaviour on
+at roughly 1:36, the accuracy, precision and F1 values above describe behaviour on
 this balanced set only. They are not the predictive values a deployed model would
 achieve, which would depend on a prevalence this study does not estimate.
 
@@ -85,25 +85,34 @@ applied within the family of three comparisons.
 | ResNet50 vs ViT-B/16 | +0.004 [−0.040, +0.053] | 0.87 / 0.87 | −0.015 [−0.072, +0.044] | 0.62 / 0.62 | 58 / 69, 0.38 |
 | EfficientNet-B0 vs ViT-B/16 | −0.044 [−0.087, −0.004] | 0.029 / 0.058 | −0.066 [−0.134, −0.003] | 0.042 / 0.126 | 50 / 99, 0.00007 |
 
-One comparison survives correction: ResNet50 discriminates better than
-EfficientNet-B0, by 0.048 AUC (Holm *p* = 0.030). For ResNet50 against ViT-B/16
-there is no evidence of a difference on either test. For EfficientNet-B0 against
-ViT-B/16 the point estimates favour ViT-B/16 on both measures and both uncorrected
-intervals exclude zero, but neither survives correction (*p* = 0.058 and 0.126);
-this comparison is therefore inconclusive rather than null.
+The Holm column above corrects the three pooled AUC tests among themselves,
+which is the narrower of the two families described in Section 3.5. On that
+reading one comparison survives: ResNet50 discriminates better than
+EfficientNet-B0, by 0.048 AUC (*p* = 0.030). Corrected instead across all six
+AUC comparisons — the three here and the three of Section 4.3 — the same
+difference reaches *p* = 0.0500 and does not clear the threshold. It is the
+largest classification difference this evaluation found, and whether it counts
+as established depends on which family is declared.
+
+For ResNet50 against ViT-B/16 there is no evidence of a difference on either
+test. For EfficientNet-B0 against ViT-B/16 the point estimates favour ViT-B/16
+on both measures and both uncorrected intervals exclude zero, but neither
+survives correction under either family (*p* = 0.058 and 0.126 within three,
+0.117 within six); this comparison is inconclusive rather than null.
 
 The contrast between the two accuracy-based tests is worth stating plainly. On
 discordant frames, ViT-B/16 is correct on 99 that EfficientNet-B0 gets wrong against
 50 the other way, which a frame-level McNemar test calls decisive
 (*p* = 7 × 10⁻⁵). Resampling surgeries instead of frames turns the same data into
-*p* = 0.042, and 0.126 after Holm correction within the family of three. Those 149 discordant frames fall across 46 surgeries, five of which hold 46% of
-them, so counting each frame as independent evidence overstates what the data
-support; we report the
-surgery-level result.
+*p* = 0.042, and 0.126 after Holm correction within the three accuracy
+comparisons. Those 149 discordant frames fall across 46 surgeries, five of which
+hold 46% of them, so counting each frame as independent evidence overstates what
+the data support; we report the surgery-level result.
 
-On the pre-specified pooled analysis, then, this evaluation establishes one
-difference: ResNet50 over EfficientNet-B0 on AUC. The next subsection shows that
-even this one does not survive a change in how the folds are combined.
+The pooled analysis therefore leaves one difference standing under the narrower
+family and none under the wider one. The next subsection recomputes the same
+three comparisons inside the folds, which is the other half of that wider
+family, and finds that they do not agree.
 
 ### Does the aggregation rule decide the answer?
 
@@ -124,7 +133,7 @@ column is what pooling costs each model.
 The cost is not shared evenly. ResNet50 loses 0.003 AUC by being pooled, the
 other two lose ten times as much. A model whose five fold models disagree about
 what a score of 0.7 means loses rank information when their scores are mixed, and
-ResNet50 evidently suffers least from that. This is a property of score
+ResNet50 appears to suffer least from that. This is consistent with score
 comparability rather than of separating endometriosis from healthy tissue, and it
 pushes the pooled comparison toward ResNet50 for a reason unrelated to the task.
 
@@ -135,30 +144,44 @@ both the clustering and the fold structure survive the bootstrap; the five
 fold-level differences are then averaged unweighted, each fold being one complete
 evaluation on its own disjoint set of surgeries.
 
-**Table 4.** The same three comparisons, computed inside each fold. Holm
-correction is applied within the family of three, as for Table 2.
+**Table 4.** The same three comparisons, computed inside each fold. The Holm
+column corrects within these three, as the Holm column of Table 2 does within
+its own three; the final column gives the correction across all six AUC tests,
+which is the family declared in Section 3.5.
 
-| Comparison (A vs B) | Mean ΔAUC [95% CI] | *p* raw / Holm | A ahead in | Pooled ΔAUC (Table 2) |
-|---|---|---|---|---|
-| ResNet50 vs EfficientNet-B0 | +0.018 [−0.007, +0.047] | 0.17 / 0.17 | 3 / 5 folds | +0.048, Holm 0.030 |
-| ResNet50 vs ViT-B/16 | −0.023 [−0.045, −0.001] | 0.042 / 0.084 | 2 / 5 folds | +0.004, Holm 0.87 |
-| EfficientNet-B0 vs ViT-B/16 | **−0.041 [−0.072, −0.014]** | 0.0022 / **0.0066** | 2 / 5 folds | −0.044, Holm 0.058 |
+| Comparison (A vs B) | Mean ΔAUC [95% CI] | *p* raw / Holm | A ahead in | Pooled ΔAUC (Table 2) | *p* Holm over six |
+|---|---|---|---|---|---|
+| ResNet50 vs EfficientNet-B0 | +0.018 [−0.007, +0.047] | 0.17 / 0.17 | 3 / 5 folds | +0.048, Holm 0.030 | 0.34 within, 0.0500 pooled |
+| ResNet50 vs ViT-B/16 | −0.023 [−0.045, −0.001] | 0.042 / 0.084 | 2 / 5 folds | +0.004, Holm 0.87 | 0.13 within, 0.87 pooled |
+| EfficientNet-B0 vs ViT-B/16 | **−0.041 [−0.072, −0.014]** | 0.0022 / **0.0066** | 2 / 5 folds | −0.044, Holm 0.058 | **0.013 within**, 0.12 pooled |
 
-The two analyses do not agree about which comparison the data support. Pooling
-establishes ResNet50 over EfficientNet-B0 and leaves EfficientNet-B0 against
-ViT-B/16 inconclusive; working inside folds does the reverse, leaving ResNet50
-over EfficientNet-B0 unsupported (*p* = 0.17, and ResNet50 ahead in only three
-folds of five) and establishing ViT-B/16 over EfficientNet-B0. Weighting the fold
-differences by fold size rather than equally changes none of the three verdicts.
+The two analyses do not agree about which comparison the data support. Within
+its own family of three, pooling supports ResNet50 over EfficientNet-B0 and
+leaves EfficientNet-B0 against ViT-B/16 inconclusive; working inside folds does
+the reverse, leaving ResNet50 over EfficientNet-B0 unsupported (*p* = 0.17, and
+ResNet50 ahead in only three folds of five) and supporting ViT-B/16 over
+EfficientNet-B0. Weighting the fold differences by fold size rather than equally
+changes none of the three verdicts.
 
-We report the pooled analysis as the primary one because it was pre-specified,
-and we do not promote the within-fold analysis in its place after seeing which
-answer it gives. The honest reading is that neither is privileged by the data:
-the one classification difference this study can establish depends on a choice
-made by the analyst, which is the same conclusion the next subsection reaches
-about the grouping rule. Classification comparisons at this sample size are not
-robust enough to order these three architectures. The localization comparisons
-reported in Section 4.5 are, and that asymmetry is the point of the paper.
+Corrected across all six AUC tests, one survives: ViT-B/16 over EfficientNet-B0
+on the within-fold analysis, at *p* = 0.013. The pooled difference that the
+narrower family supports reaches 0.0500 and does not clear the threshold. We
+report both corrections rather than choosing, because the choice between them
+decides the answer and the subject of this paper is how far such choices reach.
+
+One caution belongs with Table 4. The within-fold bootstrap resamples surgeries
+inside their own fold, and the negative class supplies 4, 3, 5, 2 and 6
+surgeries to folds 0 to 4. A fold whose negative side is resampled from two
+clusters contributes a variance estimate that is biased downward, and the
+unweighted mean gives that fold the same weight as the fold with six. The
+interval above is therefore optimistic by an amount this design cannot measure.
+
+The honest reading is that neither aggregation is privileged by the data: which
+classification difference this study can support, if any, depends on a choice
+made by the analyst — the same conclusion the next subsection reaches about the
+grouping rule. Classification comparisons at this sample size are not robust
+enough to order these three architectures. The localization comparisons in
+Section 4.5 are, and that asymmetry is the point of the paper.
 
 ### Sensitivity to the protocol
 
@@ -183,7 +206,7 @@ segment-grouped predictions alongside it, so that the size of the effect can be
 checked.
 
 Taken together, the single split and the surgery-grouped cross-validation produce
-the same rank order, while the segment-grouped run reverses it, moving
+the same rank order, while the segment-grouped run rotates it, moving
 EfficientNet-B0 from last to first. We draw a claim about this dataset rather than
 about the literature: here, the ranking was more sensitive to the grouping rule
 than to the choice of architecture, which is a reason to state that rule
@@ -287,7 +310,7 @@ the median case, while both ViT-B/16 maps scatter across unrelated tissue and
 instrument surfaces.
 
 Read with Tables 2 and 4, these results place the two properties in opposite
-orders. ViT-B/16 is never below another architecture on AUC under either
+orders. ViT-B/16 is never significantly below another architecture on AUC under either
 aggregation, and under one of them it is the only model established as better
 than another — yet its Grad-CAM is indistinguishable from chance on all three
 measures, and attention rollout does worse than that. EfficientNet-B0 is the
@@ -295,17 +318,20 @@ model both analyses place last on AUC, and the only one whose explanations
 exceed a centre-of-image baseline. The two orderings also differ in how far
 they travel: the classification ordering moved when we changed how the folds
 were combined, while the separation of both CNNs from ViT-B/16 held across all
-three measures, the six pairwise tests of IoU and the full range of prior
-widths. Section 5 takes up what the two together do and do not license.
+three measures and the six pairwise tests of IoU, and every verdict against the
+prior held across the full range of widths we gave it. Section 5 takes up what the two together do and do not license.
 
 ### Where the errors concentrate
 
 Errors are not spread evenly over the dataset. Of the surgeries contributing at
 least five frames, those with the highest misclassification rate are predominantly
-no-pathology recordings (Fig. 8), where every model misclassifies a large share of
-the frames. The dominant failure mode is therefore a systematic false positive on
-healthy tissue in particular recordings rather than scattered errors or missed
-lesions. Since the folds are grouped by surgery these frames were never seen in
+no-pathology recordings (Fig. 8) — seven of the worst twelve — where at least two
+of the three models misclassify a large share of the frames. The largest single
+failure mode is therefore a systematic false positive on healthy tissue in
+particular recordings rather than scattered error. Missed lesions are not a
+residue, though: they are 26% of EfficientNet-B0's errors, 38% of ResNet50's and
+42% of ViT-B/16's, and they cluster too, five of the worst twelve surgeries being
+pathology cases. Since the folds are grouped by surgery these frames were never seen in
 training, so the clustering is not memorization; identifying what distinguishes
 these recordings — illumination, tissue appearance, or camera and instrument
 differences — would require recording-level analysis that we did not perform.

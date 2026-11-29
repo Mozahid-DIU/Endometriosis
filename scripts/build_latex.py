@@ -491,6 +491,10 @@ def main() -> None:
         # T1 is not cosmetic: without it the comma-below accents in Bļizņuks set
         # as separate commas, and the bibliography carries several such names.
         r"\usepackage[T1]{fontenc}",
+        # Without a scalable T1 Computer Modern, fontenc sends MiKTeX to
+        # generate 600 dpi PK bitmaps instead: 124 Type3 fonts in the PDF and
+        # body text that prints visibly fuzzy. lmodern supplies the outlines.
+        r"\usepackage{lmodern}",
         r"\usepackage{graphicx}", r"\usepackage{booktabs}", r"\usepackage{amsmath}",
         r"\usepackage[hidelinks]{hyperref}",
         # Six paragraphs ran a few points into the margin because a line had no
