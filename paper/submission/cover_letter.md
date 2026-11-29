@@ -55,6 +55,13 @@ The work fits the journal's scope in biomedical image analysis and in the
 evaluation of machine learning methods for clinical data. It makes no clinical
 claim, and the manuscript says so explicitly.
 
+Three figures reproduce frames from GLENDA, which is released under CC BY-NC.
+We have written to the dataset's maintainers at ITEC, Klagenfurt University,
+for written permission to reproduce them in a commercially published article,
+and will forward it before production. One of the reviewers we suggest is
+among those maintainers, so he will be aware of the manuscript through that
+correspondence; we mention it so that you can weigh the suggestion knowing it.
+
 The manuscript is original, has not been published elsewhere, and is not under
 consideration by another journal. All authors have approved the submission and
 agree to its content. We have no competing interests to declare. Our use of
