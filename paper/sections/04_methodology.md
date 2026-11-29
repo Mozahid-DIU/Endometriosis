@@ -114,7 +114,11 @@ claim it is invariant across folds.
 ### Statistical analysis
 
 All intervals are 95% percentile bootstrap intervals from 10,000 resamples, and all
-tests are two-sided. **The resampling unit is the surgery, not the frame.** Frames
+tests are two-sided. A resampling test has a floor: when no replicate crosses
+zero the strongest two-sided statement 10,000 draws support is *p* = 2/(*B*+1),
+so we floor raw *p* there and report any corrected value that reaches the floor
+as an inequality rather than a number. **The resampling unit is the surgery, not
+the frame.** Frames
 within a recording are correlated, so resampling frames would count repeated views
 of one case as independent evidence; since the inference of interest is to new
 surgeries, whole groups are resampled, with pathology and no-pathology groups drawn

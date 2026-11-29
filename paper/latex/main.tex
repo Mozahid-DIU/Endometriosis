@@ -148,7 +148,7 @@ ROC-AUC is treated as the primary metric because it does not depend on the fixed
 \subsection{Statistical analysis}
 \label{sec:statistics}
 
-All intervals are 95\% percentile bootstrap intervals from 10,000 resamples, and all tests are two-sided. \textbf{The resampling unit is the surgery, not the frame.} Frames within a recording are correlated, so resampling frames would count repeated views of one case as independent evidence; since the inference of interest is to new surgeries, whole groups are resampled, with pathology and no-pathology groups drawn separately so that both classes are present in every resample. For reference, we also report how much narrower the frame-level intervals would have been.
+All intervals are 95\% percentile bootstrap intervals from 10,000 resamples, and all tests are two-sided. A resampling test has a floor: when no replicate crosses zero the strongest two-sided statement 10,000 draws support is \emph{p} = 2/(\emph{B}+1), so we floor raw \emph{p} there and report any corrected value that reaches the floor as an inequality rather than a number. \textbf{The resampling unit is the surgery, not the frame.} Frames within a recording are correlated, so resampling frames would count repeated views of one case as independent evidence; since the inference of interest is to new surgeries, whole groups are resampled, with pathology and no-pathology groups drawn separately so that both classes are present in every resample. For reference, we also report how much narrower the frame-level intervals would have been.
 
 Architectures are compared pairwise on the pooled out-of-fold predictions with two paired bootstrap tests --- of the AUC difference and of the accuracy difference --- in which both models are evaluated on the same resampled surgeries. McNemar's exact test on discordant frames is reported alongside them because the counts are informative, but it assumes independent pairs and therefore ignores the clustering; we label it frame-level and do not use it to support claims. \emph{p}-values are Holm-corrected within each pre-specified family, and raw values are reported too, since an uncorrected interval excluding zero can sit beside a corrected \emph{p} above 0.05. The families are: the six classification comparisons of AUC, pooled and within-fold together; the three classification comparisons of accuracy; the six pairwise localization comparisons; the eight localization-versus-reference comparisons; and the eight comparisons of Pointing Game and Coverage against chance.
 
@@ -380,7 +380,7 @@ ViT-B/16, attention rollout & 0.014 [0.010--0.019] & 0.054 [0.030--0.082] & 0.06
 \end{tabular}}
 \end{table}
 
-Unlike the classification comparisons, the differences between methods are large relative to their uncertainty. All six pairwise IoU differences are significant after Holm correction within that family; Table~\ref{tab:6} lists four of them, the two omitted being ResNet50 and EfficientNet-B0 against attention rollout (+0.114 and +0.142, both \emph{p} = 0.0006): EfficientNet-B0 exceeds ResNet50 by 0.029 (\emph{p} = 0.004), both CNNs exceed ViT-B/16 by 0.088 and 0.117 (\emph{p} = 0.0006), and ViT-B/16's Grad-CAM exceeds its own attention rollout by 0.026 (\emph{p} = 0.0006).
+Unlike the classification comparisons, the differences between methods are large relative to their uncertainty. All six pairwise IoU differences are significant after Holm correction within that family; Table~\ref{tab:6} lists four of them, the two omitted being ResNet50 and EfficientNet-B0 against attention rollout (+0.114 and +0.142, both \emph{p} < 0.002): EfficientNet-B0 exceeds ResNet50 by 0.029 (\emph{p} = 0.004), both CNNs exceed ViT-B/16 by 0.088 and 0.117 (\emph{p} < 0.002), and ViT-B/16's Grad-CAM exceeds its own attention rollout by 0.026 (\emph{p} < 0.002).
 
 \begin{table}[t]
 \centering
@@ -394,9 +394,9 @@ Unlike the classification comparisons, the differences between methods are large
 Comparison & $\Delta$IoU [95\% CI] & \emph{p} \\
 \midrule
 EfficientNet-B0 $-$ ResNet50 & +0.029 [+0.009, +0.049] & 0.004 \\
-ResNet50 $-$ ViT-B/16 (Grad-CAM) & +0.088 [+0.072, +0.106] & 0.0006 \\
-EfficientNet-B0 $-$ ViT-B/16 (Grad-CAM) & +0.117 [+0.096, +0.140] & 0.0006 \\
-ViT-B/16: Grad-CAM $-$ attention rollout & +0.026 [+0.019, +0.033] & 0.0006 \\
+ResNet50 $-$ ViT-B/16 (Grad-CAM) & +0.088 [+0.072, +0.106] & < 0.002 \\
+EfficientNet-B0 $-$ ViT-B/16 (Grad-CAM) & +0.117 [+0.096, +0.140] & < 0.002 \\
+ViT-B/16: Grad-CAM $-$ attention rollout & +0.026 [+0.019, +0.033] & < 0.002 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -412,15 +412,15 @@ ViT-B/16: Grad-CAM $-$ attention rollout & +0.026 [+0.019, +0.033] & 0.0006 \\
 \toprule
 Method & vs area-matched random & vs centred Gaussian \\
 \midrule
-EfficientNet-B0 & +0.116 [+0.097, +0.136], \emph{p} = 0.0008 & \textbf{+0.022 [+0.008, +0.038], \emph{p} = 0.0048} \\
-ResNet50 & +0.096 [+0.081, +0.115], \emph{p} = 0.0008 & $-$0.007 [$-$0.029, +0.017], \emph{p} = 0.80 \\
-ViT-B/16, Grad-CAM & +0.002 [$-$0.003, +0.006], \emph{p} = 0.80 & $-$0.095 [$-$0.115, $-$0.077], \emph{p} = 0.0008 \\
-ViT-B/16, rollout & $-$0.015 [$-$0.019, $-$0.011], \emph{p} = 0.0008 & $-$0.121 [$-$0.140, $-$0.103], \emph{p} = 0.0008 \\
+EfficientNet-B0 & +0.116 [+0.097, +0.136], \emph{p} < 0.002 & \textbf{+0.022 [+0.008, +0.038], \emph{p} = 0.0048} \\
+ResNet50 & +0.096 [+0.081, +0.115], \emph{p} < 0.002 & $-$0.007 [$-$0.029, +0.017], \emph{p} = 0.80 \\
+ViT-B/16, Grad-CAM & +0.002 [$-$0.003, +0.006], \emph{p} = 0.80 & $-$0.095 [$-$0.115, $-$0.077], \emph{p} < 0.002 \\
+ViT-B/16, rollout & $-$0.015 [$-$0.019, $-$0.011], \emph{p} < 0.002 & $-$0.121 [$-$0.140, $-$0.103], \emph{p} < 0.002 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:7} sets each method against both reference levels on IoU. Pointing Game and Coverage were tested against their analytic chance level in a separate family of eight. Both CNNs exceed chance on both measures (ResNet50 +0.199 and +0.096; EfficientNet-B0 +0.215 and +0.081; all \emph{p} = 0.0008). ViT-B/16's Grad-CAM does not differ from chance on either (+0.006, \emph{p} = 1.00; $-$0.002, \emph{p} = 1.00), and attention rollout does not differ on Pointing Game ($-$0.018, \emph{p} = 0.39) while falling below chance on Coverage ($-$0.008, \emph{p} = 0.0008).
+Table~\ref{tab:7} sets each method against both reference levels on IoU. Pointing Game and Coverage were tested against their analytic chance level in a separate family of eight. Both CNNs exceed chance on both measures (ResNet50 +0.199 and +0.096; EfficientNet-B0 +0.215 and +0.081; all \emph{p} < 0.002). ViT-B/16's Grad-CAM does not differ from chance on either (+0.006, \emph{p} = 1.00; $-$0.002, \emph{p} = 1.00), and attention rollout does not differ on Pointing Game ($-$0.018, \emph{p} = 0.39) while falling below chance on Coverage ($-$0.008, \emph{p} < 0.002).
 
 Three findings follow. First, both CNNs localize above chance on all three measures, but only EfficientNet-B0 also exceeds the centred Gaussian baseline (+0.022 IoU, \emph{p} = 0.0048); ResNet50 is indistinguishable from that baseline on IoU (\emph{p} = 0.80) and its Pointing Game point estimate sits on the baseline's (0.271 against 0.274), a comparison we did not test. Second, ViT-B/16's Grad-CAM maps are indistinguishable from chance on every measure we tested. Third, attention rollout does not rescue the transformer: it is worse than ViT-B/16's own Grad-CAM and falls below the random floor on IoU and below chance on Coverage. Neither method produces lesion-aligned maps, though the two are not a sample of the available methods. Vanilla rollout is class-agnostic, aggregating attention flow without reference to the predicted class, so a diffuse map is consistent with how it is known to behave; we cannot conclude that no attribution method would find lesion-aligned structure in ViT-B/16.
 

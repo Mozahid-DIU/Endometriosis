@@ -153,7 +153,7 @@ def main() -> None:
             diffs[k] = float((da - db).mean())
         lo, hi = ci(diffs)
         p = 2 * min(float(np.mean(diffs <= 0)), float(np.mean(diffs >= 0)))
-        p = min(max(p, 1.0 / (N_BOOT + 1)), 1.0)
+        p = min(max(p, 2.0 / (N_BOOT + 1)), 1.0)
         raw.append(p)
         detail.append((a, b, point, weighted, lo, hi, per_fold))
 

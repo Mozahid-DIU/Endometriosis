@@ -148,7 +148,7 @@ def classification() -> list[list]:
                           for i in g_samples])
         lo, hi = ci(diffs)
         p_auc = 2 * min(float(np.mean(diffs <= 0)), float(np.mean(diffs >= 0)))
-        p_auc = min(max(p_auc, 1.0 / (N_BOOT + 1)), 1.0)
+        p_auc = min(max(p_auc, 2.0 / (N_BOOT + 1)), 1.0)
 
         ca, cb = preds[a] == y, preds[b] == y
         only_a = int(np.sum(ca & ~cb))
@@ -162,7 +162,7 @@ def classification() -> list[list]:
         acc_boots = np.array([ca[i].mean() - cb[i].mean() for i in g_samples])
         acc_lo, acc_hi = ci(acc_boots)
         p_acc = 2 * min(float(np.mean(acc_boots <= 0)), float(np.mean(acc_boots >= 0)))
-        p_acc = min(max(p_acc, 1.0 / (N_BOOT + 1)), 1.0)
+        p_acc = min(max(p_acc, 2.0 / (N_BOOT + 1)), 1.0)
 
         raw_auc.append(p_auc); raw_mc.append(p_acc)
         detail.append((a, b, observed, lo, hi, only_a, only_b,

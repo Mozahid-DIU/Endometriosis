@@ -124,7 +124,7 @@ def main() -> None:
             boot = np.array([float(delta[i].mean()) for i in samples])
             lo, hi = ci(boot)
             p = 2 * min(float(np.mean(boot <= 0)), float(np.mean(boot >= 0)))
-            raw.append(min(max(p, 1.0 / (N_BOOT + 1)), 1.0))
+            raw.append(min(max(p, 2.0 / (N_BOOT + 1)), 1.0))
             detail.append((model, method, point, lo, hi))
 
         for (model, method, point, lo, hi), p_raw, p_holm in zip(

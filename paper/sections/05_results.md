@@ -256,37 +256,37 @@ Unlike the classification comparisons, the differences between methods are large
 relative to their uncertainty. All six pairwise IoU differences are significant
 after Holm correction within that family; Table 6 lists four of them, the two
 omitted being ResNet50 and EfficientNet-B0 against attention rollout (+0.114 and
-+0.142, both *p* = 0.0006): EfficientNet-B0 exceeds
++0.142, both *p* < 0.002): EfficientNet-B0 exceeds
 ResNet50 by 0.029 (*p* = 0.004), both CNNs exceed ViT-B/16 by 0.088 and 0.117
-(*p* = 0.0006), and ViT-B/16's Grad-CAM exceeds its own attention rollout by 0.026
-(*p* = 0.0006).
+(*p* < 0.002), and ViT-B/16's Grad-CAM exceeds its own attention rollout by 0.026
+(*p* < 0.002).
 
 **Table 6.** Mean IoU differences between methods (family of six, Holm-corrected).
 
 | Comparison | ΔIoU [95% CI] | *p* |
 |---|---|---|
 | EfficientNet-B0 − ResNet50 | +0.029 [+0.009, +0.049] | 0.004 |
-| ResNet50 − ViT-B/16 (Grad-CAM) | +0.088 [+0.072, +0.106] | 0.0006 |
-| EfficientNet-B0 − ViT-B/16 (Grad-CAM) | +0.117 [+0.096, +0.140] | 0.0006 |
-| ViT-B/16: Grad-CAM − attention rollout | +0.026 [+0.019, +0.033] | 0.0006 |
+| ResNet50 − ViT-B/16 (Grad-CAM) | +0.088 [+0.072, +0.106] | < 0.002 |
+| EfficientNet-B0 − ViT-B/16 (Grad-CAM) | +0.117 [+0.096, +0.140] | < 0.002 |
+| ViT-B/16: Grad-CAM − attention rollout | +0.026 [+0.019, +0.033] | < 0.002 |
 
 **Table 7.** Each method against the two reference levels (family of eight,
 Holm-corrected).
 
 | Method | vs area-matched random | vs centred Gaussian |
 |---|---|---|
-| EfficientNet-B0 | +0.116 [+0.097, +0.136], *p* = 0.0008 | **+0.022 [+0.008, +0.038], *p* = 0.0048** |
-| ResNet50 | +0.096 [+0.081, +0.115], *p* = 0.0008 | −0.007 [−0.029, +0.017], *p* = 0.80 |
-| ViT-B/16, Grad-CAM | +0.002 [−0.003, +0.006], *p* = 0.80 | −0.095 [−0.115, −0.077], *p* = 0.0008 |
-| ViT-B/16, rollout | −0.015 [−0.019, −0.011], *p* = 0.0008 | −0.121 [−0.140, −0.103], *p* = 0.0008 |
+| EfficientNet-B0 | +0.116 [+0.097, +0.136], *p* < 0.002 | **+0.022 [+0.008, +0.038], *p* = 0.0048** |
+| ResNet50 | +0.096 [+0.081, +0.115], *p* < 0.002 | −0.007 [−0.029, +0.017], *p* = 0.80 |
+| ViT-B/16, Grad-CAM | +0.002 [−0.003, +0.006], *p* = 0.80 | −0.095 [−0.115, −0.077], *p* < 0.002 |
+| ViT-B/16, rollout | −0.015 [−0.019, −0.011], *p* < 0.002 | −0.121 [−0.140, −0.103], *p* < 0.002 |
 
 Table 7 sets each method against both reference levels on IoU. Pointing Game and
 Coverage were tested against their analytic chance level in a
 separate family of eight. Both CNNs exceed chance on both measures (ResNet50 +0.199
-and +0.096; EfficientNet-B0 +0.215 and +0.081; all *p* = 0.0008). ViT-B/16's
+and +0.096; EfficientNet-B0 +0.215 and +0.081; all *p* < 0.002). ViT-B/16's
 Grad-CAM does not differ from chance on either (+0.006, *p* = 1.00; −0.002,
 *p* = 1.00), and attention rollout does not differ on Pointing Game (−0.018,
-*p* = 0.39) while falling below chance on Coverage (−0.008, *p* = 0.0008).
+*p* = 0.39) while falling below chance on Coverage (−0.008, *p* < 0.002).
 
 Three findings follow. First, both CNNs localize above chance on all three measures,
 but only EfficientNet-B0 also exceeds the centred Gaussian baseline (+0.022 IoU,

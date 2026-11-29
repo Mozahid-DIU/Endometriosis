@@ -146,7 +146,7 @@ def main() -> None:
         boots = np.array([d[i].mean() for i in samples])
         lo, hi = ci(boots)
         p = 2 * min(float(np.mean(boots <= 0)), float(np.mean(boots >= 0)))
-        raw.append(min(max(p, 1.0 / N_BOOT), 1.0))
+        raw.append(min(max(p, 2.0 / (N_BOOT + 1)), 1.0))
         detail.append((a, b, float(d.mean()), lo, hi))
     for (a, b, diff, lo, hi), p in zip(detail, holm(raw)):
         verdict = "significant" if p < ALPHA else "not significant"
@@ -165,7 +165,7 @@ def main() -> None:
             boots = np.array([d[i].mean() for i in samples])
             lo, hi = ci(boots)
             p = 2 * min(float(np.mean(boots <= 0)), float(np.mean(boots >= 0)))
-            raw.append(min(max(p, 1.0 / N_BOOT), 1.0))
+            raw.append(min(max(p, 2.0 / (N_BOOT + 1)), 1.0))
             detail.append((name, label, float(d.mean()), lo, hi, float(reference.mean())))
     for (name, label, diff, lo, hi, ref), p in zip(detail, holm(raw)):
         verdict = ("above" if diff > 0 and p < ALPHA else
@@ -187,7 +187,7 @@ def main() -> None:
             boots = np.array([d[i].mean() for i in samples])
             lo, hi = ci(boots)
             p = 2 * min(float(np.mean(boots <= 0)), float(np.mean(boots >= 0)))
-            raw.append(min(max(p, 1.0 / N_BOOT), 1.0))
+            raw.append(min(max(p, 2.0 / (N_BOOT + 1)), 1.0))
             detail.append((name, metric, float(d.mean()), lo, hi))
     for (name, metric, diff, lo, hi), p in zip(detail, holm(raw)):
         verdict = ("above" if diff > 0 and p < ALPHA else

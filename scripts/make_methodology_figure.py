@@ -124,7 +124,7 @@ def place(fig, image, x, y, w, h, *, outline=None, label=None):
             sub.plot(contour[:, 1] * scale_x, contour[:, 0] * scale_y,
                      color=LESION, linewidth=1.0)
     if label:
-        sub.set_title(label, fontsize=6.0, color=INK_SOFT, pad=2.2)
+        sub.set_title(label, fontsize=6.8, color=INK_SOFT, pad=2.2)
     return sub
 
 
@@ -141,7 +141,7 @@ def stage(ax, x, y, w, h, title, body):
     ax.text(x + w / 2, y + h - 2.6, title, ha="center", va="top",
             fontsize=7.2, fontweight="bold", zorder=3)
     ax.text(x + w / 2, y + (h - 4.4) / 2, body, ha="center", va="center",
-            fontsize=6.3, color=INK_SOFT, linespacing=1.45, zorder=3)
+            fontsize=6.8, color=INK_SOFT, linespacing=1.45, zorder=3)
 
 
 def section(fig, y, h, title):
@@ -162,7 +162,7 @@ def build() -> plt.Figure:
     pathology = pick_pathology(frame, 3)
     normal = pick_normal(frame, 3)
 
-    fig = plt.figure(figsize=(6.6, 5.0))
+    fig = plt.figure(figsize=(5.5, 4.4))
 
     # ------------------------------------------------- band 1: the dataset
     section(fig, 0.615, 0.375, "Dataset")
@@ -175,14 +175,14 @@ def build() -> plt.Figure:
     fig.text(0.183, 0.875, "Endometriosis", ha="center", fontsize=7.2,
              fontweight="bold")
     fig.text(0.183, 0.852, "373 frames, 102 cases, expert mask outlined",
-             ha="center", fontsize=6.3, color=INK_SOFT)
+             ha="center", fontsize=6.9, color=INK_SOFT)
     fig.text(0.693, 0.875, "No pathology", ha="center", fontsize=7.2,
              fontweight="bold")
     fig.text(0.693, 0.852, "373 of 13,438, over 20 recordings",
-             ha="center", fontsize=6.3, color=INK_SOFT)
+             ha="center", fontsize=6.9, color=INK_SOFT)
     fig.text(0.5, 0.633, "balanced 1:1 from a source distribution of roughly "
                          "1:36; the unit kept whole is the surgery, not the frame",
-             ha="center", fontsize=6.3, color=INK_SOFT)
+             ha="center", fontsize=6.9, color=INK_SOFT)
 
     # -------------------------------------------- band 2: the augmentation
     section(fig, 0.375, 0.225, "Training augmentation")
@@ -200,7 +200,7 @@ def build() -> plt.Figure:
               0.125, 0.145, label=name)
     fig.text(0.5, 0.388, "applied to training frames only; validation and test "
                          "frames are resized and normalised, nothing more",
-             ha="center", fontsize=6.3, color=INK_SOFT)
+             ha="center", fontsize=6.9, color=INK_SOFT)
 
     # ------------------------------------------------ band 3: the protocol
     ax = fig.add_axes([0.004, 0.012, 0.992, 0.35], zorder=1)
@@ -216,7 +216,7 @@ def build() -> plt.Figure:
     stage(ax, 36.0, 60.0, 28.0, 27.0, "15 fits", "")
     for i, name in enumerate(["ResNet50", "EfficientNet-B0", "ViT-B/16"]):
         ax.text(50.0, 76.0 - i * 5.0, name, ha="center", va="center",
-                fontsize=6.3, color=COLOR[name], fontweight="bold", zorder=3)
+                fontsize=6.9, color=COLOR[name], fontweight="bold", zorder=3)
     stage(ax, 70.0, 60.0, 28.0, 27.0, "Out-of-fold scoring",
           "every frame predicted once\nby a model blind to its surgery")
     arrow(ax, (30.0, 73.5), (36.0, 73.5))
@@ -237,7 +237,7 @@ def build() -> plt.Figure:
     arrow(ax, (75.0, 17.0), (75.0, 11.5))
     ax.text(50.0, 6.5, "all intervals and tests resample whole surgeries "
                        "(10,000 draws), Holm-corrected within each family",
-            ha="center", va="center", fontsize=6.3, color=INK_SOFT, zorder=3)
+            ha="center", va="center", fontsize=6.9, color=INK_SOFT, zorder=3)
     return fig
 
 

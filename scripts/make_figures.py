@@ -100,7 +100,7 @@ def figure_cv_auc() -> None:
             ci[r["model_A"]] = (float(r["ci_low"]), float(r["ci_high"]))
     single = {r[""]: float(r["AUC"]) for r in read_csv("test_results.csv")}
 
-    fig, ax = plt.subplots(figsize=(7.0, 2.9))
+    fig, ax = plt.subplots(figsize=(5.5, 2.6))
     for i, name in enumerate(MODELS):
         y = len(MODELS) - 1 - i
         c = COLOR[name]
@@ -166,7 +166,7 @@ def figure_localization() -> None:
     chance = float(mask_area.mean())
     n_frames = len(per_method[order[0]]["IoU"])
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    fig, axes = plt.subplots(1, 2, figsize=(5.5, 3.1))
     panels = ((axes[0], "IoU", "Overlap with the lesion mask (IoU)", 0.22),
               (axes[1], "pointing", "Peak falls inside the lesion (Pointing Game)", 0.42))
     for ax, metric, title, span in panels:
@@ -266,7 +266,7 @@ def figure_confusion() -> None:
     cmap = matplotlib.colors.LinearSegmentedColormap.from_list("blues", ramp)
     labels = ["Normal", "Endometriosis"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.7))
+    fig, axes = plt.subplots(1, 3, figsize=(5.5, 2.3))
     for ax, name in zip(axes, MODELS):
         cm = counts[name]
         share = cm / cm.sum(axis=1, keepdims=True)
@@ -310,7 +310,7 @@ def figure_error_clusters() -> None:
     worst = sorted(rates, key=lambda g: -np.mean([rates[g][m] for m in MODELS]))[:12]
     worst = sorted(worst, key=lambda g: np.mean([rates[g][m] for m in MODELS]))
 
-    fig, ax = plt.subplots(figsize=(6.6, 3.6))
+    fig, ax = plt.subplots(figsize=(5.5, 3.4))
     ys = np.arange(len(worst))
     for name in MODELS:
         ax.scatter([rates[g][name] for g in worst], ys, s=42, color=COLOR[name],
@@ -354,7 +354,7 @@ def figure_dataset() -> None:
     endo = np.array([sum(fold_rows[f]) for f in folds])
     normal = np.array([len(fold_rows[f]) - sum(fold_rows[f]) for f in folds])
 
-    fig, ax = plt.subplots(figsize=(6.2, 2.9))
+    fig, ax = plt.subplots(figsize=(5.5, 2.8))
     x = np.arange(len(folds))
     ax.bar(x, endo, width=0.62, color=COLOR["EfficientNet-B0"], label="endometriosis",
            edgecolor="white", linewidth=1.2, zorder=3)
