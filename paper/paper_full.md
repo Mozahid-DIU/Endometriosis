@@ -89,35 +89,29 @@ have been examined for endometriosis laparoscopic video in a feasibility and
 ethics analysis [ref_a9], and reviews of the
 field summarise where the evidence currently stands [ref_e1], [ref_e2].
 
-Three problems limit what can be concluded from this literature, and they motivate
-what we do here.
+Three problems limit what can be concluded from this literature.
 
-The first is **evaluation protocol**. In the v1.5 release used here, GLENDA provides 373 annotated
-pathology frames against 13,438 no-pathology frames [ref_glenda_web], so accuracy
-on the raw set is close to meaningless: a model that never predicts the positive class scores 97%. Studies
-that rebalance and studies that do not are therefore not measuring the same
-quantity, and reported figures cannot be compared directly. More seriously, frames
-extracted from one surgery are highly correlated, so any split that lets a
-recording contribute to both training and test data will overstate performance.
-This is easy to introduce accidentally: GLENDA stores no-pathology frames in
-per-segment folders, and treating a folder as a group — which looks like correct
-grouped validation — allows one recording onto both sides of a split.
+The first is **evaluation protocol**. GLENDA v1.5 provides 373 annotated pathology
+frames against 13,438 no-pathology frames [ref_glenda_web], so accuracy on the raw
+set is close to meaningless: a model that never predicts the positive class scores
+97%, and studies that rebalance are not measuring what studies that do not measure.
+More seriously, frames from one surgery are highly correlated, so any split that
+lets a recording reach both training and test data overstates performance — and
+that is easy to introduce, since GLENDA stores no-pathology frames in per-segment
+folders and treating a folder as a group looks like correct grouped validation.
 
-The second is **how explanation quality is reported**. Saliency maps are commonly
-shown next to predictions. The one prior GLENDA study that pairs classification
-with explainability does score its maps against the expert masks, reporting IoU,
-Dice and recall [ref_a1], but it compares them against no reference level, and it
-reports neither the grouping unit of its cross-validation nor whether the scored
-maps come from models that never saw the frame's surgery. Section 2 sets out why
-the missing reference decides the reading: an overlap figure that looks plausible
-can be one a map with no spatial information would also have earned.
+The second is **how explanation quality is reported**. The one prior GLENDA study
+pairing classification with explainability scores its maps against the expert
+masks, reporting IoU, Dice and recall [ref_a1], but against no reference level,
+and it reports neither its grouping unit nor whether the scored maps come from
+models that never saw the frame's surgery. Section 2 sets out why that reference
+decides the reading.
 
-The third is **what a comparison between architectures can actually establish** at
-this sample size. Public laparoscopy data for this task amounts to a few hundred
-annotated frames from roughly a hundred surgeries. Differences between
-architectures are quantified against between-surgery variability, and treating
-frames as independent observations makes those differences look far more certain
-than they are.
+The third is **what a comparison between architectures can establish** at this
+sample size. Public laparoscopy data for this task amounts to a few hundred frames
+from roughly a hundred surgeries, so differences between architectures are
+quantified against between-surgery variability — and treating frames as
+independent makes those differences look far more certain than they are.
 
 This study addresses all three. Its contributions are:
 
@@ -237,30 +231,6 @@ cannot be interpreted: when lesions occupy a small fraction of the frame, a map
 that carries no spatial information still scores above zero, and a fixed
 centre-of-image prior can score higher than a model's map. Section 4.5 reports both
 references, and one of our models turns out not to exceed the simpler of them.
-
-### What is missing
-
-Three gaps follow from the above, and they define what this study contributes.
-
-First, **comparisons between CNN and transformer families are made under protocols
-that differ between papers, and the grouping unit is seldom stated**. A prior
-GLENDA study does compare four architectures under one 5-fold protocol [ref_a1];
-what it does not report is how frames were grouped, which decides whether the
-estimate is honest. We state the grouping unit, verify it programmatically, and
-quantify uncertainty at the level of the surgery rather than the frame.
-
-Second, **explanation quality is reported qualitatively or not at all**. We measure
-the agreement between each model's saliency map and the expert lesion masks that
-GLENDA provides, on every pathology frame, using out-of-fold models — and we
-measure it against both a chance level and a centre-of-image baseline, so that the
-numbers can be read.
-
-Third, **leakage at the level of the surgery is easy to introduce and seldom
-documented**, though a recent detector study does address it directly [ref_a6]. GLENDA distributes no-pathology frames in per-segment folders, and
-treating a folder as a group — which looks like correct grouped validation — allows
-one recording to contribute frames to both sides of a split. We report what that
-does to the results on this dataset, because the effect is large enough to change
-which architecture appears best.
 
 <!-- END: 03_related_work -->
 
@@ -407,41 +377,32 @@ pairwise localization comparisons; the eight localization-versus-reference
 comparisons; and the eight comparisons of Pointing Game and Coverage against
 chance.
 
-An earlier version of this analysis treated the pooled and within-fold
-classification tests as two families of three, on the argument that they are
-the same three hypotheses tested two ways rather than six hypotheses. That
-argument holds only if one analysis supplies the finding and the other merely
-checks it. We report a verdict from each, so the selection a correction guards
-against is exactly the one available to us, and the family is six. The choice
-is not cosmetic: it decides whether the largest pooled difference clears 0.05,
-and a study whose subject is the influence of analyst choices should not let
-one settle its own headline. Both corrections are given in Section 4.2 so that
-a reader who prefers the narrower family can apply it.
+The pooled and within-fold tests could be treated as two families of three,
+since they are the same three hypotheses tested two ways. That holds only if one
+analysis supplies the finding and the other checks it; we report a verdict from
+each, so the family is six. The choice decides whether the largest pooled
+difference clears 0.05, and a study about the reach of analyst choices should
+not let one settle its own headline. Section 4.2 gives both corrections.
 
-Training used cross-entropy loss without class weighting — the subset is balanced —
-and Adam with its torchvision defaults apart from the learning rate; scores are the
-softmax probability of the positive class. The validation set inside each fold is
-drawn with the same `StratifiedGroupKFold` splitter and seed as the outer loop,
-taking the first split of the training portion, which yields 92 to 124 frames
-depending on the fold.
+Training used cross-entropy loss without class weighting, the subset being
+balanced, and scores are the softmax probability of the positive class. The
+validation set inside each fold is drawn with the same splitter and seed as the
+outer loop, taking the first split of the training portion: 92 to 124 frames.
 
 ### Explainability
 
-Classification metrics say whether a model is right; they say nothing about whether
-it is right for the right reason. GLENDA's expert masks allow the second question to
-be asked quantitatively, by comparing each model's saliency map with the annotated
-lesion.
+GLENDA's expert masks allow a model's saliency map to be scored against the
+annotated lesion.
 
-Grad-CAM [ref_gradcam] is computed at the last
-convolutional stage of each CNN (`layer4[-1]` for ResNet50, `features[-1]` for
-EfficientNet-B0). For ViT-B/16 the last encoder block's first layer-norm is used,
-with token activations reshaped into a 14×14 grid. Grad-CAM was designed for
-convolutional feature maps, so ViT-B/16 is additionally explained with **attention
-rollout** [ref_rollout], the transformer-native alternative: an identity matrix is
-added to each layer's head-averaged attention to account for the residual
-connection, each row is renormalised, the layers are multiplied together, and the
-class token's row of the product gives each patch's contribution. Both maps are
-normalised to [0, 1] and upsampled to 224×224.
+Grad-CAM [ref_gradcam] is computed at the last convolutional stage of each CNN
+(`layer4[-1]` for ResNet50, `features[-1]` for EfficientNet-B0), and for ViT-B/16
+at the last encoder block's first layer-norm, with token activations reshaped
+into a 14×14 grid. Because Grad-CAM was designed for convolutional feature maps,
+ViT-B/16 is additionally explained with **attention rollout** [ref_rollout]: an
+identity matrix is added to each layer's head-averaged attention to account for
+the residual connection, each row is renormalised, the layers are multiplied
+together, and the class token's row of the product gives each patch's
+contribution. Both maps are normalised to [0, 1] and upsampled to 224×224.
 
 Maps are scored against the binarised mask on three measures:
 
@@ -449,28 +410,24 @@ Maps are scored against the binarised mask on three measures:
 - **Pointing Game**: whether the map's single highest point lies inside the mask
 - **Coverage**: the share of the map's total intensity that falls inside the mask
 
-These numbers are meaningless without a reference, because lesions occupy only 7.20%
-of a frame on average. An uninformative map scores the mask's area fraction on both
-Pointing Game and Coverage. IoU needs more care, since it grows with the size of the
-region a method claims: each method is therefore compared against a random region of
-**exactly the area that method claimed**. Writing *p* for the fraction of the frame
-a method's thresholded map covers and *m* for the fraction the mask covers, a region
-of area *p* placed independently of the mask overlaps it by *pm* in expectation, so
+Each is read against two reference levels. Lesions occupy 7.20% of a frame on
+average, so an uninformative map scores that fraction on Pointing Game and
+Coverage by construction. IoU needs more care, since it grows with the area a
+method claims: each method is compared against a random region of **exactly the
+area that method claimed**. Writing *p* for the fraction of the frame a method's
+thresholded map covers and *m* for the fraction the mask covers, a region of
+area *p* placed independently of the mask overlaps it by *pm* in expectation, so
 its expected IoU is *pm*/(*p*+*m*−*pm*). The construction assumed is a spatially
-uniform random region, not a connected blob; we confirmed the closed form by
-thresholding uniform noise at the quantile that reproduces area *p* and measuring
-the IoU directly: over 25 frames at 400 random placements each, the
-analytic floor averages 0.0330 and the simulated floor 0.0330 (released as
-`results/iou_floor_validation.csv`). As a second, competing baseline we score a centred Gaussian
-(σ = 0.25×224), min-max normalised to [0, 1] and thresholded at the same 0.5 as
-every method, so its claimed area follows from the same rule rather than being
-matched to anything. It encodes the prior that lesions tend to appear mid-frame
-without looking at the image at all. Exceeding it is additional evidence for
-lesion-specific localization; failing to exceed it means a method has not been shown
-to do more than that prior. The width σ is a choice rather than a derived
-quantity, and a wider prior claims more of the frame and scores a higher IoU, so
-every comparison against it is repeated over σ from 0.15×224 to 0.40×224 and
-Section 4.5 reports whether any verdict depends on the width.
+uniform random region, not a connected blob; thresholding uniform noise at the
+quantile that reproduces area *p* gives the same value to four decimals
+(`results/iou_floor_validation.csv`).
+
+The second reference is a centred Gaussian (σ = 0.25×224), normalised and
+thresholded at the same 0.5 as every method, so its claimed area follows from
+the same rule. It encodes the prior that lesions appear mid-frame without
+looking at the image. Its width is a choice, and a wider prior claims more area
+and scores a higher IoU, so every comparison against it is repeated over σ from
+0.15×224 to 0.40×224.
 
 Saliency maps are computed inside the cross-validation loop, immediately after each
 fold's model is evaluated and before it is discarded, so that all 373 pathology
@@ -559,13 +516,8 @@ achieve, which would depend on a prevalence this study does not estimate.
 
 ### Do the architectures differ?
 
-Table 2 tests each pair on the pooled out-of-fold predictions. Two paired tests are
-reported. The AUC difference and the accuracy difference both resample the same
-surgeries for both models, so the two models always see identical data in every
-resample. McNemar's exact test is also given because the discordant counts are
-informative, but it treats each discordant *frame* as an independent pair and so
-ignores the clustering the other tests correct for; its *p*-values are reported as
-frame-level and are not used to support any claim.
+Table 2 tests each pair on the pooled out-of-fold predictions, by the two paired
+bootstrap tests and the frame-level McNemar test of Section 3.5.
 
 **Table 2.** Pairwise comparison on the pooled out-of-fold predictions. Intervals
 and the first two *p*-columns use surgery-level resampling; Holm correction is
@@ -708,31 +660,19 @@ and is the lowest. We report the corrected grouping throughout and release the
 segment-grouped predictions alongside it, so that the size of the effect can be
 checked.
 
-Taken together, the single split and the surgery-grouped cross-validation produce
-the same rank order, while the segment-grouped run rotates it, moving
-EfficientNet-B0 from last to first. We draw a claim about this dataset rather than
-about the literature: here, the ranking was more sensitive to the grouping rule
-than to the choice of architecture, which is a reason to state that rule
-explicitly and to prefer repeated evaluation over a single split at this sample
-size.
+The single split and the pooled surgery-grouped cross-validation produce the same
+rank order; the segment-grouped run rotates it. We draw a claim about this dataset
+rather than the literature: here the ranking was more sensitive to the grouping
+rule than to the architecture, which is a reason to state that rule explicitly and
+to prefer repeated evaluation over a single split at this sample size.
 
 ### Explanation quality
 
-Saliency maps were scored inside the cross-validation loop, so all 373 pathology
-frames (from 102 surgeries) are covered by the fold model that never saw their
-surgery. Grad-CAM is computed for all three architectures and ViT-B/16 is
-additionally explained with attention rollout, the transformer-native method.
-
-Lesions occupy 7.20% of a frame on average (range 0.17–57.39%), so a map carrying no
-spatial information scores 0.072 on Pointing Game and Coverage by construction. For
-IoU, which grows with the size of the region a method claims, each method is
-compared against a random region of exactly the area it claimed. A centred Gaussian,
-normalised and thresholded exactly as a saliency map is, provides a competing
-baseline: it encodes the prior that lesions tend to lie mid-frame without looking at
-the image at all, and scores IoU 0.135, Pointing Game 0.274 and Coverage 0.119.
-
-Table 5 reports each method against the masks, and Fig. 6 plots those values
-against the two reference levels.
+All 373 pathology frames, from 102 surgeries, were scored inside the
+cross-validation loop by the fold model that never saw their surgery. Lesions
+occupy 7.20% of a frame on average (range 0.17–57.39%), so an uninformative map
+scores 0.072 on Pointing Game and Coverage by construction. Table 5 reports each
+method against the masks and against the two references; Fig. 6 plots them.
 
 **Table 5.** Localization against the expert masks (373 out-of-fold frames, 102
 surgeries), with 95% surgery-level intervals.
@@ -847,25 +787,15 @@ differences — would require recording-level analysis that we did not perform.
 
 ### Two properties that do not travel together
 
-The central result is a dissociation. ViT-B/16 is never placed significantly below another
-architecture on AUC, and on the within-fold analysis it is the one model
-established as better than another — yet its Grad-CAM maps are indistinguishable
-from chance on all three localization measures, and the transformer-native
-alternative does worse. EfficientNet-B0 sits at the
-bottom on AUC under both aggregations, yet it is the only model whose maps exceed
-a centred-Gaussian baseline on IoU. Ranking by discrimination and ranking by
-explanation quality do not agree.
-
-The two rankings also differ in how firmly they are held. Which classification
-difference the data support changed when we changed how folds were aggregated,
-and changed again under a different grouping rule. The separation of both CNNs
-from ViT-B/16 held on all three measures and across the six pairwise tests of
-IoU, and the verdicts against the centre prior held at every width we gave it.
-What the measures do not settle is the order of the two CNNs: IoU and Pointing
-Game place EfficientNet-B0 first, Coverage places ResNet50 first, and we tested
-the two CNNs against each other only on IoU. This study
-is therefore more certain about which family explains well than about which
-model classifies well — the reverse of how such comparisons are usually
+The central result is a dissociation. The model never placed significantly below
+another on AUC, ViT-B/16, is the one whose maps are indistinguishable from chance;
+the model placed last on AUC under both aggregations, EfficientNet-B0, is the only
+one whose maps exceed the centre prior. The two rankings also differ in how firmly
+they are held: the classification ordering moved under both analyst choices we
+varied, while the separation of the CNNs from the transformer held on every
+measure and every prior width, leaving unsettled only the order of the two CNNs.
+This study is therefore more certain about which family explains well than about
+which model classifies well — the reverse of how such comparisons are usually
 reported.
 
 This matters because the two are routinely treated as one. A paper that reports a
@@ -917,17 +847,9 @@ remains to be tried.
 
 ### How fragile the comparison is
 
-Three evaluation protocols on the same data and the same architectures produced
-two different orderings, and the one that differs is the one with the grouping
-mistake. A single case-wise split and the pooled cross-validation grouped by
-recording both rank ResNet50 first and EfficientNet-B0 last. That first place
-belongs to the pooled summary rather than to the data, since comparing inside
-folds does not support it (Section 4.3). A cross-validation that treats each
-no-pathology segment folder as a unit puts EfficientNet-B0 first instead. The
-effect of that one choice is larger than any difference we can establish
-between architectures.
-
-Two practical conclusions follow. First, a single train/test split did not
+Three protocols on the same data produced two orderings, and the effect of the
+grouping rule alone was larger than any difference we can establish between
+architectures (Section 4.4). Two practical conclusions follow. First, a single train/test split did not
 support a stable ranking here, so a study of comparable size that reports one
 should be read as provisional. Second, the grouping unit must be stated and
 justified rather than assumed. Our own segment-level grouping looked rigorous —

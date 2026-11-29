@@ -44,35 +44,29 @@ have been examined for endometriosis laparoscopic video in a feasibility and
 ethics analysis [ref_a9], and reviews of the
 field summarise where the evidence currently stands [ref_e1], [ref_e2].
 
-Three problems limit what can be concluded from this literature, and they motivate
-what we do here.
+Three problems limit what can be concluded from this literature.
 
-The first is **evaluation protocol**. In the v1.5 release used here, GLENDA provides 373 annotated
-pathology frames against 13,438 no-pathology frames [ref_glenda_web], so accuracy
-on the raw set is close to meaningless: a model that never predicts the positive class scores 97%. Studies
-that rebalance and studies that do not are therefore not measuring the same
-quantity, and reported figures cannot be compared directly. More seriously, frames
-extracted from one surgery are highly correlated, so any split that lets a
-recording contribute to both training and test data will overstate performance.
-This is easy to introduce accidentally: GLENDA stores no-pathology frames in
-per-segment folders, and treating a folder as a group — which looks like correct
-grouped validation — allows one recording onto both sides of a split.
+The first is **evaluation protocol**. GLENDA v1.5 provides 373 annotated pathology
+frames against 13,438 no-pathology frames [ref_glenda_web], so accuracy on the raw
+set is close to meaningless: a model that never predicts the positive class scores
+97%, and studies that rebalance are not measuring what studies that do not measure.
+More seriously, frames from one surgery are highly correlated, so any split that
+lets a recording reach both training and test data overstates performance — and
+that is easy to introduce, since GLENDA stores no-pathology frames in per-segment
+folders and treating a folder as a group looks like correct grouped validation.
 
-The second is **how explanation quality is reported**. Saliency maps are commonly
-shown next to predictions. The one prior GLENDA study that pairs classification
-with explainability does score its maps against the expert masks, reporting IoU,
-Dice and recall [ref_a1], but it compares them against no reference level, and it
-reports neither the grouping unit of its cross-validation nor whether the scored
-maps come from models that never saw the frame's surgery. Section 2 sets out why
-the missing reference decides the reading: an overlap figure that looks plausible
-can be one a map with no spatial information would also have earned.
+The second is **how explanation quality is reported**. The one prior GLENDA study
+pairing classification with explainability scores its maps against the expert
+masks, reporting IoU, Dice and recall [ref_a1], but against no reference level,
+and it reports neither its grouping unit nor whether the scored maps come from
+models that never saw the frame's surgery. Section 2 sets out why that reference
+decides the reading.
 
-The third is **what a comparison between architectures can actually establish** at
-this sample size. Public laparoscopy data for this task amounts to a few hundred
-annotated frames from roughly a hundred surgeries. Differences between
-architectures are quantified against between-surgery variability, and treating
-frames as independent observations makes those differences look far more certain
-than they are.
+The third is **what a comparison between architectures can establish** at this
+sample size. Public laparoscopy data for this task amounts to a few hundred frames
+from roughly a hundred surgeries, so differences between architectures are
+quantified against between-surgery variability — and treating frames as
+independent makes those differences look far more certain than they are.
 
 This study addresses all three. Its contributions are:
 

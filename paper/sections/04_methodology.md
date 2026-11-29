@@ -139,41 +139,32 @@ pairwise localization comparisons; the eight localization-versus-reference
 comparisons; and the eight comparisons of Pointing Game and Coverage against
 chance.
 
-An earlier version of this analysis treated the pooled and within-fold
-classification tests as two families of three, on the argument that they are
-the same three hypotheses tested two ways rather than six hypotheses. That
-argument holds only if one analysis supplies the finding and the other merely
-checks it. We report a verdict from each, so the selection a correction guards
-against is exactly the one available to us, and the family is six. The choice
-is not cosmetic: it decides whether the largest pooled difference clears 0.05,
-and a study whose subject is the influence of analyst choices should not let
-one settle its own headline. Both corrections are given in Section 4.2 so that
-a reader who prefers the narrower family can apply it.
+The pooled and within-fold tests could be treated as two families of three,
+since they are the same three hypotheses tested two ways. That holds only if one
+analysis supplies the finding and the other checks it; we report a verdict from
+each, so the family is six. The choice decides whether the largest pooled
+difference clears 0.05, and a study about the reach of analyst choices should
+not let one settle its own headline. Section 4.2 gives both corrections.
 
-Training used cross-entropy loss without class weighting — the subset is balanced —
-and Adam with its torchvision defaults apart from the learning rate; scores are the
-softmax probability of the positive class. The validation set inside each fold is
-drawn with the same `StratifiedGroupKFold` splitter and seed as the outer loop,
-taking the first split of the training portion, which yields 92 to 124 frames
-depending on the fold.
+Training used cross-entropy loss without class weighting, the subset being
+balanced, and scores are the softmax probability of the positive class. The
+validation set inside each fold is drawn with the same splitter and seed as the
+outer loop, taking the first split of the training portion: 92 to 124 frames.
 
 ### Explainability
 
-Classification metrics say whether a model is right; they say nothing about whether
-it is right for the right reason. GLENDA's expert masks allow the second question to
-be asked quantitatively, by comparing each model's saliency map with the annotated
-lesion.
+GLENDA's expert masks allow a model's saliency map to be scored against the
+annotated lesion.
 
-Grad-CAM [ref_gradcam] is computed at the last
-convolutional stage of each CNN (`layer4[-1]` for ResNet50, `features[-1]` for
-EfficientNet-B0). For ViT-B/16 the last encoder block's first layer-norm is used,
-with token activations reshaped into a 14×14 grid. Grad-CAM was designed for
-convolutional feature maps, so ViT-B/16 is additionally explained with **attention
-rollout** [ref_rollout], the transformer-native alternative: an identity matrix is
-added to each layer's head-averaged attention to account for the residual
-connection, each row is renormalised, the layers are multiplied together, and the
-class token's row of the product gives each patch's contribution. Both maps are
-normalised to [0, 1] and upsampled to 224×224.
+Grad-CAM [ref_gradcam] is computed at the last convolutional stage of each CNN
+(`layer4[-1]` for ResNet50, `features[-1]` for EfficientNet-B0), and for ViT-B/16
+at the last encoder block's first layer-norm, with token activations reshaped
+into a 14×14 grid. Because Grad-CAM was designed for convolutional feature maps,
+ViT-B/16 is additionally explained with **attention rollout** [ref_rollout]: an
+identity matrix is added to each layer's head-averaged attention to account for
+the residual connection, each row is renormalised, the layers are multiplied
+together, and the class token's row of the product gives each patch's
+contribution. Both maps are normalised to [0, 1] and upsampled to 224×224.
 
 Maps are scored against the binarised mask on three measures:
 
@@ -181,28 +172,24 @@ Maps are scored against the binarised mask on three measures:
 - **Pointing Game**: whether the map's single highest point lies inside the mask
 - **Coverage**: the share of the map's total intensity that falls inside the mask
 
-These numbers are meaningless without a reference, because lesions occupy only 7.20%
-of a frame on average. An uninformative map scores the mask's area fraction on both
-Pointing Game and Coverage. IoU needs more care, since it grows with the size of the
-region a method claims: each method is therefore compared against a random region of
-**exactly the area that method claimed**. Writing *p* for the fraction of the frame
-a method's thresholded map covers and *m* for the fraction the mask covers, a region
-of area *p* placed independently of the mask overlaps it by *pm* in expectation, so
+Each is read against two reference levels. Lesions occupy 7.20% of a frame on
+average, so an uninformative map scores that fraction on Pointing Game and
+Coverage by construction. IoU needs more care, since it grows with the area a
+method claims: each method is compared against a random region of **exactly the
+area that method claimed**. Writing *p* for the fraction of the frame a method's
+thresholded map covers and *m* for the fraction the mask covers, a region of
+area *p* placed independently of the mask overlaps it by *pm* in expectation, so
 its expected IoU is *pm*/(*p*+*m*−*pm*). The construction assumed is a spatially
-uniform random region, not a connected blob; we confirmed the closed form by
-thresholding uniform noise at the quantile that reproduces area *p* and measuring
-the IoU directly: over 25 frames at 400 random placements each, the
-analytic floor averages 0.0330 and the simulated floor 0.0330 (released as
-`results/iou_floor_validation.csv`). As a second, competing baseline we score a centred Gaussian
-(σ = 0.25×224), min-max normalised to [0, 1] and thresholded at the same 0.5 as
-every method, so its claimed area follows from the same rule rather than being
-matched to anything. It encodes the prior that lesions tend to appear mid-frame
-without looking at the image at all. Exceeding it is additional evidence for
-lesion-specific localization; failing to exceed it means a method has not been shown
-to do more than that prior. The width σ is a choice rather than a derived
-quantity, and a wider prior claims more of the frame and scores a higher IoU, so
-every comparison against it is repeated over σ from 0.15×224 to 0.40×224 and
-Section 4.5 reports whether any verdict depends on the width.
+uniform random region, not a connected blob; thresholding uniform noise at the
+quantile that reproduces area *p* gives the same value to four decimals
+(`results/iou_floor_validation.csv`).
+
+The second reference is a centred Gaussian (σ = 0.25×224), normalised and
+thresholded at the same 0.5 as every method, so its claimed area follows from
+the same rule. It encodes the prior that lesions appear mid-frame without
+looking at the image. Its width is a choice, and a wider prior claims more area
+and scores a higher IoU, so every comparison against it is repeated over σ from
+0.15×224 to 0.40×224.
 
 Saliency maps are computed inside the cross-validation loop, immediately after each
 fold's model is evaluated and before it is discarded, so that all 373 pathology

@@ -82,27 +82,3 @@ cannot be interpreted: when lesions occupy a small fraction of the frame, a map
 that carries no spatial information still scores above zero, and a fixed
 centre-of-image prior can score higher than a model's map. Section 4.5 reports both
 references, and one of our models turns out not to exceed the simpler of them.
-
-### What is missing
-
-Three gaps follow from the above, and they define what this study contributes.
-
-First, **comparisons between CNN and transformer families are made under protocols
-that differ between papers, and the grouping unit is seldom stated**. A prior
-GLENDA study does compare four architectures under one 5-fold protocol [ref_a1];
-what it does not report is how frames were grouped, which decides whether the
-estimate is honest. We state the grouping unit, verify it programmatically, and
-quantify uncertainty at the level of the surgery rather than the frame.
-
-Second, **explanation quality is reported qualitatively or not at all**. We measure
-the agreement between each model's saliency map and the expert lesion masks that
-GLENDA provides, on every pathology frame, using out-of-fold models — and we
-measure it against both a chance level and a centre-of-image baseline, so that the
-numbers can be read.
-
-Third, **leakage at the level of the surgery is easy to introduce and seldom
-documented**, though a recent detector study does address it directly [ref_a6]. GLENDA distributes no-pathology frames in per-segment folders, and
-treating a folder as a group — which looks like correct grouped validation — allows
-one recording to contribute frames to both sides of a split. We report what that
-does to the results on this dataset, because the effect is large enough to change
-which architecture appears best.

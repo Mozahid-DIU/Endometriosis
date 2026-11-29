@@ -65,13 +65,8 @@ achieve, which would depend on a prevalence this study does not estimate.
 
 ### Do the architectures differ?
 
-Table 2 tests each pair on the pooled out-of-fold predictions. Two paired tests are
-reported. The AUC difference and the accuracy difference both resample the same
-surgeries for both models, so the two models always see identical data in every
-resample. McNemar's exact test is also given because the discordant counts are
-informative, but it treats each discordant *frame* as an independent pair and so
-ignores the clustering the other tests correct for; its *p*-values are reported as
-frame-level and are not used to support any claim.
+Table 2 tests each pair on the pooled out-of-fold predictions, by the two paired
+bootstrap tests and the frame-level McNemar test of Section 3.5.
 
 **Table 2.** Pairwise comparison on the pooled out-of-fold predictions. Intervals
 and the first two *p*-columns use surgery-level resampling; Holm correction is
@@ -214,31 +209,19 @@ and is the lowest. We report the corrected grouping throughout and release the
 segment-grouped predictions alongside it, so that the size of the effect can be
 checked.
 
-Taken together, the single split and the surgery-grouped cross-validation produce
-the same rank order, while the segment-grouped run rotates it, moving
-EfficientNet-B0 from last to first. We draw a claim about this dataset rather than
-about the literature: here, the ranking was more sensitive to the grouping rule
-than to the choice of architecture, which is a reason to state that rule
-explicitly and to prefer repeated evaluation over a single split at this sample
-size.
+The single split and the pooled surgery-grouped cross-validation produce the same
+rank order; the segment-grouped run rotates it. We draw a claim about this dataset
+rather than the literature: here the ranking was more sensitive to the grouping
+rule than to the architecture, which is a reason to state that rule explicitly and
+to prefer repeated evaluation over a single split at this sample size.
 
 ### Explanation quality
 
-Saliency maps were scored inside the cross-validation loop, so all 373 pathology
-frames (from 102 surgeries) are covered by the fold model that never saw their
-surgery. Grad-CAM is computed for all three architectures and ViT-B/16 is
-additionally explained with attention rollout, the transformer-native method.
-
-Lesions occupy 7.20% of a frame on average (range 0.17–57.39%), so a map carrying no
-spatial information scores 0.072 on Pointing Game and Coverage by construction. For
-IoU, which grows with the size of the region a method claims, each method is
-compared against a random region of exactly the area it claimed. A centred Gaussian,
-normalised and thresholded exactly as a saliency map is, provides a competing
-baseline: it encodes the prior that lesions tend to lie mid-frame without looking at
-the image at all, and scores IoU 0.135, Pointing Game 0.274 and Coverage 0.119.
-
-Table 5 reports each method against the masks, and Fig. 6 plots those values
-against the two reference levels.
+All 373 pathology frames, from 102 surgeries, were scored inside the
+cross-validation loop by the fold model that never saw their surgery. Lesions
+occupy 7.20% of a frame on average (range 0.17–57.39%), so an uninformative map
+scores 0.072 on Pointing Game and Coverage by construction. Table 5 reports each
+method against the masks and against the two references; Fig. 6 plots them.
 
 **Table 5.** Localization against the expert masks (373 out-of-fold frames, 102
 surgeries), with 95% surgery-level intervals.
