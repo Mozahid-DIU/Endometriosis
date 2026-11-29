@@ -39,11 +39,16 @@ AUTHOR = "\n".join([
     r"\ead{asdfgalamin@gmail.com}",
 ])
 AFFILIATION = "\n".join([
+    # Postal addresses, which the guide asks for by name. Read from each
+    # university's own location page: Daffodil Smart City is the campus DIU
+    # publishes, and 2801 S. University Ave. is UALR's.
     r"\affiliation[diu]{organization={Department of Software Engineering, "
-    r"Daffodil International University}, city={Dhaka}, country={Bangladesh}}",
+    r"Daffodil International University}, addressline={Daffodil Smart City, "
+    r"Birulia, Savar}, city={Dhaka}, postcode={1216}, country={Bangladesh}}",
     r"\affiliation[ualr]{organization={Department of Computer and Information "
-    r"Science, University of Arkansas at Little Rock}, city={Little Rock}, "
-    r"state={Arkansas}, country={USA}}",
+    r"Science, University of Arkansas at Little Rock}, "
+    r"addressline={2801 S. University Avenue}, city={Little Rock}, "
+    r"postcode={AR 72204}, country={USA}}",
 ])
 CORRESPONDING = (r"\cortext[cor1]{Corresponding author: "
                  r"mozahid2305341228@diu.edu.bd}")
