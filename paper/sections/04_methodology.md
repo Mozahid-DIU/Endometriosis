@@ -15,8 +15,10 @@ uninformative, since a model that never predicts the positive class already scor
 97%. We therefore construct a balanced subset: all 373 pathology frames, and 373
 no-pathology frames drawn **round-robin across the 27 no-pathology segment
 folders**, which correspond to 20 distinct recordings once the segment suffix is
-stripped, so that no single recording dominates and consecutive, near-duplicate
-frames are avoided. Sampling uses a fixed seed (42) and is reproduced by the script
+stripped. The rule equalises folders rather than recordings, so the six
+recordings that span two or three folders contribute 178 of the 373
+no-pathology frames between them while the remaining fourteen contribute 13 or
+14 each; it does avoid consecutive, near-duplicate frames. Sampling uses a fixed seed (42) and is reproduced by the script
 released with this work.
 
 ### Grouping and partitioning

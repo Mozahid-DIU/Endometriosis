@@ -127,7 +127,7 @@ Fuller write-ups: [docs/research_brief.md](docs/research_brief.md) (the protocol
 3. **Train, evaluate and explain.** Open `notebooks/CrossValidation_5fold.ipynb` in Google Colab with a T4 GPU, upload the zip, and run all cells. It performs the 15 fits, writes the per-frame out-of-fold predictions (`results/cv_predictions_v3.csv`, `results/cv_fold_metrics_v3.csv`) and scores the saliency maps inside the CV loop (`results/cv_localization_v3.csv`).
 4. **Analysis (CPU, no GPU needed).** From those per-frame files:
    ```bash
-   python scripts/analyze_cv.py              # -> results/cv_analysis_summary.csv, cv_analysis_pairwise.csv
+   python scripts/analyze_cv.py              # -> results/cv_analysis_summary.csv (pairwise tests superseded by cluster_bootstrap.py)
    python scripts/cluster_bootstrap.py       # -> results/cluster_bootstrap_classification.csv
    python scripts/analyze_cv_localization.py # -> results/cv_localization_summary.csv
    python scripts/make_figures.py            # -> results/fig_*.png

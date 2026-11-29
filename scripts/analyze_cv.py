@@ -18,7 +18,7 @@ Usage (from the repo root):
     python scripts/analyze_cv.py
 Outputs:
     results/cv_analysis_summary.csv
-    results/cv_analysis_pairwise.csv
+    results/legacy/cv_analysis_pairwise_frame_level.csv  (superseded)
 """
 from __future__ import annotations
 
@@ -37,7 +37,10 @@ FOLD_CSV = ROOT / "results" / "cv_fold_metrics_v3.csv"
 PRED_CSV = ROOT / "results" / "cv_predictions_v3.csv"
 SINGLE_CSV = ROOT / "results" / "test_results.csv"
 OUT_SUMMARY = ROOT / "results" / "cv_analysis_summary.csv"
-OUT_PAIRWISE = ROOT / "results" / "cv_analysis_pairwise.csv"
+# Frame-level and uncorrected, superseded by cluster_bootstrap.py. Written
+# into legacy/ so the released results/ cannot contradict the manuscript.
+OUT_PAIRWISE = (ROOT / "results" / "legacy"
+                / "cv_analysis_pairwise_frame_level.csv")
 
 MODELS = ["ResNet50", "EfficientNet-B0", "ViT-B/16"]
 METRICS = ["Accuracy", "Precision", "Recall", "F1", "AUC"]

@@ -283,8 +283,10 @@ uninformative, since a model that never predicts the positive class already scor
 97%. We therefore construct a balanced subset: all 373 pathology frames, and 373
 no-pathology frames drawn **round-robin across the 27 no-pathology segment
 folders**, which correspond to 20 distinct recordings once the segment suffix is
-stripped, so that no single recording dominates and consecutive, near-duplicate
-frames are avoided. Sampling uses a fixed seed (42) and is reproduced by the script
+stripped. The rule equalises folders rather than recordings, so the six
+recordings that span two or three folders contribute 178 of the 373
+no-pathology frames between them while the remaining fourteen contribute 13 or
+14 each; it does avoid consecutive, near-duplicate frames. Sampling uses a fixed seed (42) and is reproduced by the script
 released with this work.
 
 ### Grouping and partitioning
@@ -519,26 +521,18 @@ five folds. The lower block pools the out-of-fold predictions and computes each
 metric once over the resulting 746 frames, each scored by the one model that never
 saw its surgery.
 
-**Table 1.** Classification performance under 5-fold grouped cross-validation.
+**Table 1.** Classification performance under 5-fold grouped cross-validation. Bold marks the best ROC-AUC in each block; the remaining columns are not compared, because fold prevalence ranges from 37.8% to 66.4% and moves them.
 
 | | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|---|
 | *Mean ± SD over folds* | | | | | |
 | ResNet50 | 0.823 ± 0.098 | 0.791 ± 0.151 | 0.855 ± 0.132 | 0.815 ± 0.121 | 0.903 ± 0.082 |
-| EfficientNet-B0 | 0.769 ± 0.113 | 0.722 ± 0.183 | **0.876 ± 0.097** | 0.783 ± 0.126 | 0.884 ± 0.110 |
-| ViT-B/16 | **0.830 ± 0.092** | **0.821 ± 0.177** | 0.859 ± 0.060 | **0.829 ± 0.101** | **0.925 ± 0.052** |
+| EfficientNet-B0 | 0.769 ± 0.113 | 0.722 ± 0.183 | 0.876 ± 0.097 | 0.783 ± 0.126 | 0.884 ± 0.110 |
+| ViT-B/16 | 0.830 ± 0.092 | 0.821 ± 0.177 | 0.859 ± 0.060 | 0.829 ± 0.101 | **0.925 ± 0.052** |
 | *Pooled out-of-fold (n = 746)* | | | | | |
 | ResNet50 | 0.812 | 0.786 | 0.858 | 0.821 | **0.900 [0.854–0.939]** |
-| EfficientNet-B0 | 0.761 | 0.712 | **0.877** | 0.786 | 0.851 [0.776–0.916] |
-| ViT-B/16 | **0.827** | **0.810** | 0.855 | **0.832** | 0.896 [0.832–0.944] |
-
-The pooled ROC curves are shown in Fig. 5.
-
-All three models recall endometriosis frames at a similar rate (0.855–0.877) and
-differ mainly in how many normal frames they call positive. The pooled confusion
-counts (Fig. 3), out of 373 frames per class, are: ResNet50 TP 320, FN 53, FP 87, TN 286;
-EfficientNet-B0 TP 327, FN 46, FP 132, TN 241; ViT-B/16 TP 319, FN 54, FP 75,
-TN 298.
+| EfficientNet-B0 | 0.761 | 0.712 | 0.877 | 0.786 | 0.851 [0.776–0.916] |
+| ViT-B/16 | 0.827 | 0.810 | 0.855 | 0.832 | 0.896 [0.832–0.944] |
 
 Threshold-dependent metrics vary more across folds than ROC-AUC does. Fold
 prevalence is a likely contributor — because whole surgeries are kept together, the
@@ -547,6 +541,12 @@ where a fixed 0.5 threshold sits on the score distribution. Fold-level AUC also
 varies (0.751–0.989 across all fits), so prevalence is not the only source of
 variation. ROC-AUC is used as the primary metric because it is threshold-free;
 accuracy is reported for completeness and is not compared across folds.
+
+All three models recall endometriosis frames at a similar rate (0.855–0.877) and
+differ mainly in how many normal frames they call positive. The pooled confusion
+counts (Fig. 3), out of 373 frames per class, are: ResNet50 TP 320, FN 53, FP 87, TN 286;
+EfficientNet-B0 TP 327, FN 46, FP 132, TN 241; ViT-B/16 TP 319, FN 54, FP 75,
+TN 298.
 
 Because the evaluation set is balanced 1:1 while the source dataset is distributed
 at roughly 1:36, the accuracy, precision and F1 values above describe behaviour on
@@ -565,7 +565,7 @@ frame-level and are not used to support any claim.
 
 **Table 2.** Pairwise comparison on the pooled out-of-fold predictions. Intervals
 and the first two *p*-columns use surgery-level resampling; Holm correction is
-applied within the family of three comparisons.
+applied within the three comparisons of each metric; Table 4 gives the correction across all six AUC tests.
 
 | Comparison (A vs B) | ΔAUC (A − B) [95% CI] | *p* raw / Holm | ΔAccuracy [95% CI] | *p* raw / Holm | Discordant frames (A/B), McNemar *p* (frame-level) |
 |---|---|---|---|---|---|
@@ -587,6 +587,16 @@ test. For EfficientNet-B0 against ViT-B/16 the point estimates favour ViT-B/16
 on both measures and both uncorrected intervals exclude zero, but neither
 survives correction under either family (*p* = 0.058 and 0.126 within three,
 0.117 within six); this comparison is inconclusive rather than null.
+
+The negative class comes from twenty recordings, so a pooled difference can
+rest on few of them. Dropping one recording at a time and recomputing, the
+ResNet50--EfficientNet-B0 difference of +0.048 falls to +0.033 without
+`v_4044` -- fourteen frames, 1.9% of the data, and the recording with the
+highest error rate in Section 4.6 -- and rises to +0.054 without `v_3712`. The
+ResNet50--ViT-B/16 difference of +0.004 falls to +0.001 without `v_3712`, and
+the EfficientNet-B0--ViT-B/16 difference of −0.044 falls to −0.033 without
+`v_4770`. No classification difference reported here survives the removal of a
+single recording unchanged.
 
 The contrast between the two accuracy-based tests is worth stating plainly. On
 discordant frames, ViT-B/16 is correct on 99 that EfficientNet-B0 gets wrong against
@@ -680,7 +690,8 @@ literature — ranked them ResNet50 (AUC 0.915), ViT-B/16 (0.860), EfficientNet-
 EfficientNet-B0 0.851 pooled: ViT-B/16 moves from clearly second to indistinguishable from first,
 and the apparent 0.08 gap between ResNet50 and EfficientNet-B0 narrows to 0.048.
 Fig. 4 places the single-split value beside the five fold-level values for each
-model; ViT-B/16's single-split estimate falls below all five of its folds.
+model; ViT-B/16's single-split estimate falls below all five of its folds, and
+Fig. 5 gives the pooled ROC curves the two protocols are being compared on.
 
 A further ordering change arises from the grouping rule itself. GLENDA stores
 no-pathology frames in per-segment folders, and an earlier version of this analysis
@@ -997,6 +1008,16 @@ rather than spreading out. The negative class is the binding constraint on
 generalization here, more than the frame count or the 122 figure suggests, and
 the most valuable additional data would be no-pathology recordings that differ in
 acquisition.
+
+**A single dataset, and no external validation.** Every result here comes from
+GLENDA. We did not evaluate on a second laparoscopy source, so nothing in this
+study shows that these findings transfer to other equipment, other centres or
+other surgeons — and the grouping result above shows how far a protocol choice
+can move an answer within one dataset, let alone between two. The localization
+finding is the one we would expect to be most portable, since it rests on a
+geometric comparison against the annotation rather than on a decision
+threshold, but that expectation is untested. Every number here describes
+GLENDA.
 
 **Evaluation on a balanced subset.** We rebalanced the data 1:1 so that accuracy
 and precision would be interpretable; AUC does not require it, being

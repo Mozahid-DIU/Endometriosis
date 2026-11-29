@@ -151,6 +151,51 @@ SUBSECTION_LABELS = {
 }
 
 # "Section 3" in the text, in the order the sections appear
+# Three declarations the journal wants inside the manuscript rather than in
+# the submission form: the generative-AI statement "in a new section before the
+# reference list", the CRediT statement under Article structure, and a data
+# availability statement. They are unnumbered, which is why they are assembled
+# here rather than written as another section file.
+BACK_MATTER = "\n".join([
+    "",
+    r"\section*{Declaration of generative AI and AI-assisted technologies in "
+    r"the manuscript preparation process}",
+    "During the preparation of this work the authors used Claude (Anthropic) "
+    "to write and review the analysis and figure code, to implement the "
+    "statistical procedures described in Section~\\ref{sec:statistics}, and to "
+    "draft and revise the manuscript text. All analyses were specified by the "
+    "authors. Every number reported here is recomputed from the released "
+    "prediction and saliency files by a script that fails the build on "
+    "disagreement, and every reference was checked against Crossref. The "
+    "authors reviewed and edited all output and take full responsibility for "
+    "the content of the publication.",
+    "",
+    r"\section*{CRediT authorship contribution statement}",
+    r"\textbf{Khorshed Alam Mozahid:} Conceptualization, Methodology, "
+    "Software, Formal analysis, Investigation, Data curation, Visualization, "
+    "Writing -- original draft, Writing -- review and editing. "
+    r"\textbf{Abdullah Al Amin:} Conceptualization, Methodology, Validation, "
+    "Supervision, Writing -- review and editing.",
+    "",
+    r"\section*{Declaration of competing interest}",
+    "The authors declare that they have no known competing financial "
+    "interests or personal relationships that could have appeared to "
+    "influence the work reported in this paper.",
+    "",
+    r"\section*{Data availability}",
+    "GLENDA v1.5 is distributed by its maintainers at ITEC, University of "
+    "Klagenfurt, on request. The dataset-construction script, the split "
+    "manifest with its fold-assignment hash, the per-image out-of-fold "
+    "predictions, the per-image saliency scores, and every analysis and figure "
+    "script are released at \\url{github.com/Mozahid-DIU/Endometriosis}. We do "
+    "not redistribute GLENDA itself.",
+    "",
+    r"\section*{Funding}",
+    "This research did not receive any specific grant from funding agencies "
+    "in the public, commercial, or not-for-profit sectors.",
+    "",
+])
+
 SECTION_ORDER = ["sec:intro", "sec:related", "sec:method", "sec:results",
                  "sec:discussion", "sec:limitations", "sec:conclusion"]
 
@@ -533,8 +578,8 @@ def main() -> None:
     placed, figures_placed = place_figures("\n".join(body))
     parts.append(placed)
 
-    parts += [r"\bibliographystyle{elsarticle-num}", r"\bibliography{references}",
-              r"\end{document}", ""]
+    parts += [BACK_MATTER, r"\bibliographystyle{elsarticle-num}",
+              r"\bibliography{references}", r"\end{document}", ""]
 
     (OUT_DIR / "main.tex").write_text("\n".join(parts), encoding="utf-8")
     shutil.copy(ROOT / "paper" / "references.bib", OUT_DIR / "references.bib")

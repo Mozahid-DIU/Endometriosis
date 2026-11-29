@@ -46,7 +46,6 @@ RESULTS = ROOT / "results"
 AUTHORITATIVE = [
     "cv_fold_metrics_v3.csv",
     "cv_analysis_summary.csv",
-    "cv_analysis_pairwise.csv",
     "cluster_bootstrap_classification.csv",
     "cv_localization_summary.csv",
     "cv_summary.csv",

@@ -20,6 +20,16 @@ generalization here, more than the frame count or the 122 figure suggests, and
 the most valuable additional data would be no-pathology recordings that differ in
 acquisition.
 
+**A single dataset, and no external validation.** Every result here comes from
+GLENDA. We did not evaluate on a second laparoscopy source, so nothing in this
+study shows that these findings transfer to other equipment, other centres or
+other surgeons — and the grouping result above shows how far a protocol choice
+can move an answer within one dataset, let alone between two. The localization
+finding is the one we would expect to be most portable, since it rests on a
+geometric comparison against the annotation rather than on a decision
+threshold, but that expectation is untested. Every number here describes
+GLENDA.
+
 **Evaluation on a balanced subset.** We rebalanced the data 1:1 so that accuracy
 and precision would be interpretable; AUC does not require it, being
 threshold-free and insensitive to prevalence, and that is why we made AUC the
